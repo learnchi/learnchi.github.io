@@ -10,7 +10,8 @@
         <link rel="stylesheet" href="../css/guide.css">
 
         <meta name="description" content="喫茶チャンドラのCMSを作りながら、Chandraの各機能を学びます。">
-    </head>
+
+</head>
 <body>
 <nav class="navbar navbar-expand-md bg-body-tertiary">
             <div class="container-fluid">
@@ -42,9 +43,11 @@
 <div id="item-2" class="row g-3 align-items-center">
                             <div class="col-12 col-md-9 order-2 order-md-1">
                                 <h1 class="fw-bold mt-3">ハンズオン</h1>
-                                <p>ここからは、もっと実践的なwebサイトを作成しながら、Chandraの各機能をご紹介します。<br />
-「喫茶チャンドラ」は老舗の喫茶店です。静的サイトとして作成したwebサイトをCMS（コンテンツ管理システム）にして、PCに不慣れなオーナーでも手軽に「お知らせ」を更新できるようにします。</p>
-<p>開発環境では、まず、クイックスタートで紹介しているXAMPP、Composerのインストールを実施してください。</p>
+                                <p>ここからは、もっと実践的なwebサイトを作成しながら、Chandraの各機能をご紹介します。</p>
+
+<p>「喫茶チャンドラ」は老舗の喫茶店です。静的なWebサイトをCMS（コンテンツ管理システム）にして、PCに不慣れなオーナーでも手軽に「お知らせ」を更新できるようにします。</p>
+
+<p>開発環境では、まず、クイックスタートで紹介しているXAMPPとComposerをインストールしてください。</p>
 
                             </div>
                             <div class="col-12 col-md-3 order-1 order-md-2">
@@ -70,6 +73,7 @@
 
 
 
+
                         <h2 id="item-2-1">喫茶チャンドラサイトについて</h2>
 <p>「喫茶チャンドラ」サイトのデザインを見てみましょう。</p>
 <p><a href="https://learnchi.github.io/cafechandra_design/" target="_blank" rel="noopener noreferrer">https://learnchi.github.io/cafechandra_design/</a></p>
@@ -83,7 +87,8 @@ Composerプロジェクトとして初期化します。ターミナルから<co
 <pre class="bg-light border rounded p-3 overflow-auto"><code>composer init
 </code></pre>
 <p>として、<code>composer.json</code>ファイルを生成します。</p>
-<p>対話形式で、composer.json設定ファイルの内容を設定していきます。<br />
+
+<p>対話形式で、composer.jsonの内容を設定します。<br />
 Package nameは、<code>ユーザー名/cafechandra</code>が既定値として提案されます。これで良ければEnterキーを押してください。<br />
 それ以降の項目は全て空欄で構いません。<br />
 <code>composer.json</code>ファイルの内容は、以下の内容があればじゅうぶんです。</p>
@@ -94,14 +99,17 @@ Package nameは、<code>ユーザー名/cafechandra</code>が既定値として�
 </code></pre>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>Do you confirm generation [yes]? 
 </code></pre>
-<p>確認に対して<code>y[es]</code>をして、composer.jsonが生成されることを確認します。</p>
+
+<p>確認に対して<code>y[es]</code>をして、composer.jsonが生成されることを確認してください。</p>
 <p>Chandraをインストールします。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>composer require studiogau/chandra
 </code></pre>
 <p><code>composer.lock</code>ファイルと、<code>vendor</code>ディレクトリが作成されます。</p>
 <p>静的サイトのデザインをそのまま適用させます。公開用のディレクトリとして、<code>public</code>ディレクトリを作成し、この中に<code>cafechandra_design</code>内のファイルを設置してください。</p>
-<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>を表示し、喫茶チャンドラの静的サイトが表示されることを確認します。</p>
-<p>現時点でディレクトリ構成は以下のようになっています：</p>
+
+<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>を表示し、喫茶チャンドラの静的サイトが表示されることを確認してください。</p>
+
+<p>ここまでのディレクトリ構成は以下の通りです。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>cafechandra
 │  composer.json
 │  composer.lock
@@ -203,13 +211,15 @@ PRIMARY KEY (id)
 (NULL, &#x27;春の限定「さくらブレンド」登場！&#x27;, &#x27;春の訪れに合わせて、期間限定の「さくらブレンド」をご用意いたしました。\r\nほのかに甘い香りとやわらかな酸味が特徴の、季節を感じる一杯です。\r\n\r\n店内でゆっくりとお楽しみいただくのはもちろん、テイクアウトでもご提供しております。\r\n数量限定のため、なくなり次第終了となります。ぜひこの機会にお試しください。&#x27;, &#x27;2026-04-20&#x27;, &#x27;1&#x27;, &#x27;2026-04-20 10:07:49.000000&#x27;, &#x27;admin&#x27;, NULL, NULL)
 
 </code></pre>
-<p>データが入っていることを確認します。</p>
+
+<p>データが入っていることを確認してください。</p>
 <p><img src="img/CafeChandraCMSTableNewsContents.png" alt="newsテーブルの内容" style="width:720px;"></p>
 <p><code>users</code> テーブルに登録するパスワードは、平文ではなくハッシュ化した値を使います。<br />
 XAMPP Control Panel の Shell を開いて、次のコマンドを実行してください。</p>
 <p><img src="img/CafeChandraCMSControlPanel.png" alt="XAMPP Control Panel" style="width:720px;"></p>
 
-<p>このコマンドは、文字列「admin1234」に対するハッシュ値を出力するコマンドです。</p>
+
+<p>このコマンドで、文字列「admin1234」のハッシュ値を出力します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-PHP">php -r &quot;echo password_hash(&#x27;admin1234&#x27;, PASSWORD_DEFAULT), PHP_EOL;&quot;
 </code></pre>
 <p>実行すると、次のような文字列が表示されます。</p>
@@ -241,10 +251,13 @@ dbpass=ここに自分で設定したパスワード
 dbname=cafechandra  
 charset=utf8mb4
 </code></pre>
-<p>【コミットポイント】ここまでの状態のコミットを「」で確認できます。コミットでは、<code>dbconfig.sample.ini</code>を確認できます。また、<code>.gitignore</code>で<code>dbconfig.ini</code> をpushしないよう設定しています。</p>
+
+<p>設定のサンプルは<code>dbconfig.sample.ini</code>で確認できます。接続情報を公開しないよう、<code>dbconfig.ini</code>を<code>.gitignore</code>に追加してください。</p>
 <h2 id="item-2-4">テストの準備</h2>
-<p>このハンズオンでは、PHPUnitを使ってテストを行いながらアプリを作成する手法を、同時にご紹介します。テストには、クラス単体を確認する単体テストのほか、実際のデータベースやWebページを使う結合テスト・HTTP機能テストも含まれます。本ハンズオンでは、これらをまとめて「テスト」と表記します。</p>
-<p>【テスト】と記載されている節は、テストファーストで開発したい方向けに書かれています。まずは開発を進めて全体を通したい場合、この節は読み飛ばして構いません。</p>
+
+<p>このハンズオンでは、PHPUnitでテストしながらアプリを作成します。テストには、クラス単体を確認する単体テストのほか、実際のデータベースやWebページを使う結合テスト・HTTP機能テストも含まれます。本ハンズオンでは、これらをまとめて「テスト」と表記します。</p>
+
+<p>【テスト】と記載されている節は、テストファーストで開発したい方向けに書かれています。まずアプリを完成させたい場合は、これらの節を読み飛ばして構いません。</p>
 <h3 id="item-2-4-1">PHPUnitの取り込み</h3>
 <p>ComposerからPHPUnitを取得して、PHPのテストが行えるように準備します。<br />
 また、PHPUnit と一緒に Symfony BrowserKit と Symfony HttpClient をインストールします。<br />
@@ -253,10 +266,11 @@ Symfony BrowserKit は、PHPのテストコードからブラウザのように�
 <pre class="bg-light border rounded p-3 overflow-auto"><code>composer require --dev phpunit/phpunit symfony/browser-kit symfony/http-client
 </code></pre>
 <p><code>composer.json</code>の、<code>require-dev</code>に、phpunitが指定されます。また、<code>vendor</code>ディレクトリにphpunitに関連するディレクトリが追加されます。</p>
+
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-json">{
     &quot;name&quot;: &quot;studiogau/cafechandra&quot;,
     &quot;require&quot;: {
-        &quot;studiogau/chandra&quot;: &quot;^0.2.0&quot;
+        &quot;studiogau/chandra&quot;: &quot;^0.3.0&quot;
     },
     &quot;require-dev&quot;: {
         &quot;phpunit/phpunit&quot;: &quot;^11.5&quot;,
@@ -335,7 +349,8 @@ final class IndexPageTest extends TestCase
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、以下のPHPUnitを実行してみましょう。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>.\vendor\bin\phpunit
 </code></pre>
-<p>結果が失敗することを確認します。</p>
+
+<p>テストが失敗することを確認してください。</p>
 <h3 id="item-2-5-3">表示画面を作成する</h3>
 <p>‘cafechandra\public\index.html‘を、<code>index.php</code>に変更します。先頭にPHPタグを追記します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -345,8 +360,9 @@ require_once(dirname(__DIR__) . &#x27;/vendor/autoload.php&#x27;);
 &lt;!DOCTYPE html&gt;    &lt;!-- 以下省略 --&gt;
 
 </code></pre>
-<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>が変わらず表示されることを確認します。<br />
-【テスト】結果が成功することを確認します。</p>
+
+<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>が変わらず表示されることを確認してください。<br />
+【テスト】結果が成功することを確認してください。</p>
 <h3 id="item-2-5-4">【テスト】 「データをセレクトする」のテスト</h3>
 <p>データベースのデータを取得して、返却するロジックについてのテストをあらかじめ作成します。<br />
 このテストでは、<code>Repositories\News</code>クラスの<code>getLatestForDisplay</code>というメソッドを呼ぶテストをします。実際にデータベースを呼び出すのではなく、インターフェースが期待通りであることを確認しています。<br />
@@ -425,7 +441,8 @@ class News {
 <p><code>autoload</code>設定を反映させるためのコマンドを実行します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>composer dump-autoload
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-5-6">データを表示する</h3>
 <p><code>index.php</code>から、<code>Database</code>クラス、<code>Logger</code>クラス、<code>News</code>クラスを読み込みインスタンス化します。<br />
 <code>Utility</code>クラスは、HTML出力時に文字列をエスケープする<code>h</code>メソッドを使うために読み込みます。<br />
@@ -459,7 +476,8 @@ $newsList = $news-&gt;getLatestForDisplay();
   &lt;div class=&quot;wooden-button&quot;&gt;&lt;button&gt;お知らせ一覧へ&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;!-- news-box --&gt;
 </code></pre>
-<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>が表示されることを確認します。phpMyAdminからデータを操作し、変化を確認してください。</p>
+
+<p>ブラウザから<a href="http://localhost/cafechandra/public/">http://localhost/cafechandra/public/</a>が表示されることを確認してください。phpMyAdminからデータを操作し、変化を確認してください。</p>
 <hr>
 <h2 id="item-2-6">管理画面：お知らせ一覧</h2>
 <h3 id="item-2-6-1">管理画面の概要</h3>
@@ -505,7 +523,8 @@ public function testListAllFetchesAllNews(): void
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
 <code>listAll()</code>メソッドをまだ作成していないため、エラーとなります。</p>
 <h3 id="item-2-6-3">お知らせ一覧を取得する</h3>
-<p><code>Repositories\news.php</code>に、以下の<code>listAll</code>メソッドを追加します。このメソッドは、newsテーブルからwhere条件指定なしで全てのレコードを取得し、そのまま返却しています。</p>
+
+<p><code>Repositories\news.php</code>に、以下の<code>listAll</code>メソッドを追加します。このメソッドは、newsテーブルからwhere条件指定なしで全レコードを取得し、そのまま返します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">public function listAll() {
 
 	$data = null;
@@ -514,7 +533,8 @@ public function testListAllFetchesAllNews(): void
 	return $data;
 }
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-6-4">【テスト】「お知らせ一覧を表示する」のテスト</h3>
 <p><code>tests\public\admin\NewsListPageTest.php</code>を追加して、表示画面が正しく表示されることを確認するテストとします。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -546,11 +566,13 @@ final class NewsListPageTest extends TestCase
 }
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-結果が失敗することを確認します。</p>
+テストが失敗することを確認してください。</p>
 <h3 id="item-2-6-5">お知らせ一覧を表示する</h3>
-<p>お知らせ一覧を表示する画面を作成します。<code>admin/news_list.php</code>を作成し、以下の無いようにしてください。<br />
-画面にアクセスした際、<code>News-&gt;listAll()</code>メソッドを呼び出し、結果を<code>$newsList</code>に格納します。foreach で1レコードずつ取り出して<code>$item</code>に格納し、更にデータベースのカラム名をキーとして、<code>$item['title']</code>のように値にアクセスします。</p>
+
+<p>お知らせ一覧を表示する画面を作成します。<code>admin/news_list.php</code>を作成し、以下の内容にしてください。<br />
+画面にアクセスした際、<code>News-&gt;listAll()</code>メソッドを呼び出し、結果を<code>$newsList</code>に格納します。foreachで1レコードずつ取り出して<code>$item</code>に格納し、更にデータベースのカラム名をキーとして、<code>$item['title']</code>のように値にアクセスします。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
 date_default_timezone_set(&#x27;Asia/Tokyo&#x27;);
 require_once(dirname(__DIR__,2).&#x27;/vendor/autoload.php&#x27;);
@@ -600,7 +622,9 @@ $newsList = $news-&gt;listAll();
 &lt;/html&gt;
 
 </code></pre>
-<p>ブラウザから<a href="http://localhost/cafechandra/public/admin/news_list.php">http://localhost/cafechandra/public/admin/news_list.php</a>が表示されることを確認します。【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>ブラウザから<a href="http://localhost/cafechandra/public/admin/news_list.php">http://localhost/cafechandra/public/admin/news_list.php</a>が表示されることを確認してください。<br>
+【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h2 id="item-2-7">管理画面：お知らせ更新</h2>
 <h3 id="item-2-7-1">データベースの更新について</h3>
 <p>このハンズオンでは、小規模なプロジェクトをシンプルに実装することを目的としているため、更新処理は単純な UPDATE の実行にとどめています。<br />
@@ -660,7 +684,8 @@ NewsクラスにfetchByIdメソッドをまだ作成していないため、エ�
 	return $data;
 }
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-7-4">【テスト】「お知らせの編集画面を表示する」のテスト</h3>
 <p><code>tests\public\admin\newsEditPageTest.php</code>を追加して、表示画面が正しく表示されることを確認するテストとします。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -693,8 +718,9 @@ final class NewsEditPageTest extends TestCase
 
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-結果が失敗することを確認します。</p>
+テストが失敗することを確認してください。</p>
 <h3 id="item-2-7-5">お知らせの編集画面を表示する</h3>
 <p><code>public\admin\news_edit.php</code>を追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -796,8 +822,9 @@ $newsData = [
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-ブラウザから<a href="http://localhost/cafechandra/public/admin/news_edit.php?id=1">http://localhost/cafechandra/public/admin/news_edit.php?id=1</a>が表示されることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+ブラウザから<a href="http://localhost/cafechandra/public/admin/news_edit.php?id=1">http://localhost/cafechandra/public/admin/news_edit.php?id=1</a>が表示されることを確認してください。</p>
 <h3 id="item-2-7-6">お知らせの編集画面への遷移</h3>
 <p>お知らせ一覧で、タイトルから編集画面に遷移できるようリンクを追加します。リンク先は、<code>news_edit.php</code>に、idをクエリパラメータとして付与します。</p>
 <p><code>public\admin\news_list.php</code>で、以下のようにタイトル部分を変更します。</p>
@@ -813,7 +840,8 @@ $newsData = [
     &lt;a href=&quot;news_list.php&quot;&gt;一覧へ戻る&lt;/a&gt;
 &lt;/div&gt;
 </code></pre>
-<p>一覧画面と編集画面とを行き来できることを確認します。</p>
+
+<p>一覧画面と編集画面とを行き来できることを確認してください。</p>
 <h3 id="item-2-7-7">【テスト】「お知らせ更新処理を追加する」のテスト</h3>
 <p><code>Repositories\News</code>クラスに、idで特定したお知らせレコードを更新する<code>updateById</code>メソッドを追加するので、あらかじめテストを作成します。<br />
 実際にデータベースを呼び出すのではなく、インターフェースが期待通りであることを確認しています。<br />
@@ -869,7 +897,8 @@ NewsクラスにupdateByIdメソッドをまだ作成していないため、エ
 	return $this-&gt;database-&gt;update(&#x27;news&#x27;, $values, $conditions);
 }
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-7-9">【テスト】「お知らせ更新リクエストを処理する」のテスト</h3>
 <p>お知らせの編集画面から、更新ボタンを押すことで更新（news_update）処理を行い、一覧（news_list）に戻ります。<code>public\admin\news_update.php</code>に対するテストクラス<code>tests\public\admin\newsUpdatePageTest.php</code>を以下の通り作成します。このテストでは、<code>Repositories\news.php</code>の<code>updateById</code>メソッドを呼び出すため、その前後でテーブル情報を退避したり戻したりしています。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -1023,8 +1052,9 @@ SQL;
 }
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-<code>public\admin\news_update.php</code>をまだ作成していないため、テストは失敗となります。</p>
+<code>public\admin\news_update.php</code>をまだ作成していないため、テストは失敗します。</p>
 <h3 id="item-2-7-10">お知らせ更新リクエストを処理する</h3>
 <p>お知らせの編集画面から、更新ボタンを押すことで更新（news_update）処理を行い、一覧（news_list）に戻ります。news_updateには画面がありませんが、独立したphpファイルとして作成します。</p>
 <p><code>public\admin\news_update.php</code>を追加します。</p>
@@ -1071,8 +1101,9 @@ header(&#x27;Location: news_list.php&#x27;, true, 303);
 <p><code>public\admin\news_edit.php</code>に、更新ボタンを追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-html">&lt;button type=&quot;submit&quot; form=&quot;news-update-form&quot;&gt;更新&lt;/button&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-お知らせ一覧から任意のお知らせを選択し、お知らせ編集画面を表示します。内容を編集し、更新ボタンを押すことで、編集したお知らせが保存できることを確認します。保存したお知らせを再度編集画面に表示し、更新日時、更新者が自動更新されていることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+お知らせ一覧から任意のお知らせを選択し、お知らせ編集画面を表示します。内容を編集し、更新ボタンを押すことで、編集したお知らせが保存できることを確認してください。保存したお知らせを再度編集画面に表示し、更新日時、更新者が自動更新されていることを確認してください。</p>
 <h2 id="item-2-8">管理画面：お知らせ登録</h2>
 <h3 id="item-2-8-1">【テスト】「お知らせの登録画面を表示する」のテスト</h3>
 <p>お知らせ編集画面に対して、登録をする画面を作成します。<br />
@@ -1105,8 +1136,9 @@ final class NewsCreatePageTest extends TestCase
     }
 }
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-結果が失敗することを確認します。</p>
+テストが失敗することを確認してください。</p>
 <h3 id="item-2-8-2">お知らせの登録画面を表示する</h3>
 <p><code>public\admin\news_create.php</code>を追加します。<code>public\admin\news_edit.php</code>と似ていますが、データベースからお知らせを呼び出しません。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -1164,14 +1196,16 @@ $newsData = [
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-ブラウザから<a href="http://localhost/cafechandra/public/admin/news_create.php">http://localhost/cafechandra/public/admin/news_create.php</a>が表示されることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+ブラウザから<a href="http://localhost/cafechandra/public/admin/news_create.php">http://localhost/cafechandra/public/admin/news_create.php</a>が表示されることを確認してください。</p>
 <h3 id="item-2-8-3">お知らせ登録画面への遷移</h3>
 <p>お知らせの登録は、一覧画面から行えるようにリンクを追加します。<br />
 <code>news_list.php</code>のHTML内の任意の場所に、以下のリンクを追加してください。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;a href=&quot;news_create.php&quot;&gt;新規&lt;/a&gt;
 </code></pre>
-<p>ブラウザでお知らせ一覧画面を開き、「新規」リンクからお知らせ登録画面が表示できることを確認します。</p>
+
+<p>ブラウザでお知らせ一覧画面を開き、「新規」リンクからお知らせ登録画面が表示できることを確認してください。</p>
 <h3 id="item-2-8-4">【テスト】「お知らせ登録処理を追加する」のテスト</h3>
 <p><code>Repositories\News</code>クラスに、お知らせテーブルにレコードを登録する<code>insert</code>メソッドを追加するので、あらかじめテストを作成します。<br />
 実際にデータベースを呼び出すのではなく、インターフェースが期待通りであることを確認しています。<br />
@@ -1223,7 +1257,8 @@ NewsクラスにupdateByIdメソッドをまだ作成していないため、エ
 }
 
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-8-6">【テスト】「お知らせ登録リクエストを処理する」のテスト</h3>
 <p>お知らせ登録画面から、登録ボタンを押すことで登録（news_insert）処理を行い、一覧（news_list）に戻ります。<code>public\admin\news_insert.php</code>に対するテストクラス<code>tests\public\admin\newsINsertPageTest.php</code>を以下の通り作成します。このテストでは、<code>Repositories\news.php</code>の<code>insert</code>メソッドを呼び出すため、その前後でテーブル情報を退避したり戻したりしています。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -1332,8 +1367,9 @@ final class NewsInsertPageTest extends TestCase
 }
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-<code>public\admin\news_insert.php</code>をまだ作成していないため、テストは失敗となります。</p>
+<code>public\admin\news_insert.php</code>をまだ作成していないため、テストは失敗します。</p>
 <h3 id="item-2-8-7">お知らせ登録リクエストを処理する</h3>
 <p>お知らせの編集画面から、更新ボタンを押すことで更新（news_insert）処理を行い、一覧（news_list）に戻ります。news_insertには画面がありませんが、独立したphpファイルとして作成します。</p>
 <p><code>public\admin\news_insert.php</code>を追加します。</p>
@@ -1377,8 +1413,9 @@ header(&#x27;Location: news_list.php&#x27;, true, 303);
 <code>public\admin\news_create.php</code>のformタグに、以下の通り属性値を追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-html">&lt;form method=&quot;post&quot; action=&quot;news_insert.php&quot; onsubmit=&quot;return window.confirm(&#x27;登録してもいいですか？&#x27;);&quot;&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-お知らせ一覧から登録ボタンを押下し、お知らせ登録画面を表示します。内容を入力し、登録ボタンを押すことで、お知らせが保存できることを確認します。保存したお知らせを編集画面に表示し、登録日時、登録者が自動登録されていることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+お知らせ一覧から登録ボタンを押し、お知らせ登録画面を表示します。内容を入力し、登録ボタンを押すことで、お知らせが保存できることを確認してください。保存したお知らせを編集画面に表示し、登録日時、登録者が自動登録されていることを確認してください。</p>
 <h2 id="item-2-9">管理画面：お知らせ削除</h2>
 <h3 id="item-2-9-1">【テスト】「お知らせ削除処理を追加する」のテスト</h3>
 <p><code>Repositories\News</code>クラスに、お知らせテーブルにレコードを登録する<code>insert</code>メソッドを追加するので、あらかじめテストを作成します。<br />
@@ -1415,7 +1452,8 @@ Newsクラスにdeleteメソッドをまだ作成していないため、エラ�
 	return $this-&gt;database-&gt;delete(&#x27;news&#x27;, $conditions);
 }
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-9-3">【テスト】「お知らせ削除リクエストを処理する」のテスト</h3>
 <p>お知らせ編集画面から、削除ボタンを押すことで削除（news_delete）処理を行い、一覧（news_list）に戻ります。<code>public\admin\news_delete.php</code>に対するテストクラス<code>tests\public\admin\newsDeletePageTest.php</code>を以下の通り作成します。このテストでは、<code>Repositories\news.php</code>の<code>delete</code>メソッドを呼び出すため、その前後でテーブル情報を退避したり戻したりしています。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -1524,8 +1562,9 @@ SQL;
 }
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-<code>public\admin\news_delete.php</code>をまだ作成していないため、テストは失敗となります。</p>
+<code>public\admin\news_delete.php</code>をまだ作成していないため、テストは失敗します。</p>
 <h3 id="item-2-9-4">お知らせ削除リクエストを処理する</h3>
 <p>お知らせの編集画面から、更新ボタンを押すことで更新（news_delkete）処理を行い、一覧（news_list）に戻ります。news_deleteには画面がありませんが、独立したphpファイルとして作成します。</p>
 <p><code>public\admin\news_delete.php</code>を追加します。</p>
@@ -1564,8 +1603,9 @@ header(&#x27;Location: news_list.php&#x27;, true, 303);
     &lt;button type=&quot;submit&quot; form=&quot;news-delete-form&quot;&gt;削除&lt;/button&gt;
 &lt;/div&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-お知らせ一覧からタイトルリンクを押下し、お知らせ編集画面を表示します。削除ボタンを押すことで、お知らせが削除できることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+お知らせ一覧からタイトルリンクを押し、お知らせ編集画面を表示します。削除ボタンを押すことで、お知らせが削除できることを確認してください。</p>
 <h2 id="item-2-10">ログイン</h2>
 <h3 id="item-2-10-1">Chandraを使った認証</h3>
 <p>ここまでで、管理画面で管理者が操作する機能を作成し終えました。次からは、管理画面を支えるログイン、セキュリティ強化、エラー対応、認可について順に追加します。<br />
@@ -1675,7 +1715,8 @@ class Users {
 	}
 }
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-10-4">【テスト】「ユーザーを検証する」のテスト</h3>
 <p><code>Repositories\AuthUser</code>クラスを追加するので、あらかじめテストを作成します。<br />
 実際にデータベースを呼び出すのではなく、インターフェースが期待通りであることを確認しています。<br />
@@ -1774,7 +1815,8 @@ class AuthUser implements UserRepositoryInterface {
 }
 
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h3 id="item-2-10-6">【テスト】「ログイン画面を表示する」のテスト</h3>
 <p>ログインの画面と処理について、あらかじめテストを作成します。<br />
 <code>tests\public\admin\indexPageTest.php</code>を追加します。</p>
@@ -1809,11 +1851,13 @@ final class AdminIndexPageTest extends TestCase
 
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-結果が失敗することを確認します。</p>
+テストが失敗することを確認してください。</p>
 <h3 id="item-2-10-7">ログイン画面を表示する</h3>
+
 <p>ログイン画面を作成します。<br />
-<code>public/admin/index.php</code>では、ログインIDとパスワードを入力し、ログインボタンを押下します。入力された情報は<code>public/admin/login.php </code>に POST 送信され、そこで<code>AuthService</code>クラスの <code>login</code>メソッドを使用してログイン処理を行います。認証に成功した場合はお知らせ一覧画面を表示します。</p>
+<code>public/admin/index.php</code>では、ログインIDとパスワードを入力し、ログインボタンを押します。入力された情報は<code>public/admin/login.php </code>にPOST送信され、そこで<code>AuthService</code>クラスの <code>login</code>メソッドを使用してログイン処理を行います。認証に成功した場合はお知らせ一覧画面を表示します。</p>
 <p><code>public/admin/index.php</code>は以下の通りです。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
 date_default_timezone_set(&#x27;Asia/Tokyo&#x27;);
@@ -1839,8 +1883,9 @@ require_once(dirname(__DIR__,2).&#x27;/vendor/autoload.php&#x27;);
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。<br />
-ブラウザから<a href="http://localhost/cafechandra/public/admin/">http://localhost/cafechandra/public/admin/</a>が表示されることを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。<br />
+ブラウザから<a href="http://localhost/cafechandra/public/admin/">http://localhost/cafechandra/public/admin/</a>が表示されることを確認してください。</p>
 <h3 id="item-2-10-8">【テスト】「ログインを処理する」のテスト</h3>
 <p>ログイン画面から、ログインボタンを押すことでログイン（login）処理を行い、一覧（news_list）に遷移します。<code>public\admin\login.php</code>に対するテストクラス<code>tests\public\admin\loginPageTest.php</code>を以下の通り作成します。このテストではログインを行うため、その前後でテーブル情報を退避したり戻したりしています。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -1996,8 +2041,9 @@ final class LoginPageTest extends TestCase
 
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-<code>public\admin\login.php</code>をまだ作成していないため、テストは失敗となります。</p>
+<code>public\admin\login.php</code>をまだ作成していないため、テストは失敗します。</p>
 <h3 id="item-2-10-9">ログインを処理する</h3>
 <p><code>login.php</code>には画面がありませんが、独立したphpファイルとして作成します。</p>
 <p><code>public\admin\login.php</code>を追加します。</p>
@@ -2037,10 +2083,12 @@ header(&#x27;Location: news_list.php&#x27;, true, 303);
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">$auth-&gt;login($credentials, $attempt);
 </code></pre>
 <p>ログイン成功したユーザー情報をセッションに保存するため、 <code>session_start() </code>が必要です。これにより、以降の画面でログイン成功情報が引き継がれます。</p>
+
 <p>ブラウザから<a href="http://localhost/cafechandra/public/admin/">http://localhost/cafechandra/public/admin/</a>を表示し、ログインIDに<code>admin</code>、パスワードに<code>admin1234</code>（password_hash作成時に使用したパスワード）を入力してログインボタンを押します。<br />
-お知らせ一覧画面が表示されることを確認します。<br />
-ログインページに戻り、IDやパスワードを変更してログインを試みると、エラーとなることも確認します。</p>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+お知らせ一覧画面が表示されることを確認してください。<br />
+ログインページに戻り、IDやパスワードを変更してログインを試みると、エラーとなることも確認してください。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h2 id="item-2-11">認証</h2>
 <p>管理画面を表示するときに、ログインされているかどうかをチェックします。この節では例として、<code>news_list.php</code>に適用させて紹介しますが、管理者がアクセスするページや機能には、全て適用する必要があります。</p>
 <ul>
@@ -2205,7 +2253,8 @@ $newsList = $news-&gt;listAll();
 &lt;!-- 以下同一 --&gt;
 </code></pre>
 <h2 id="item-2-12">ログアウト</h2>
-<p>Chandra ログアウトは、<code>AuthService</code> クラスの <code>login</code> メソッドを呼び出すだけです。</p>
+
+<p>Chandraでログアウトするには、<code>AuthService</code>クラスの<code>logout()</code>を呼び出します。</p>
 <h3 id="item-2-12-1">【テスト】「ログアウトを処理する」のテスト</h3>
 <p>一覧（news_list）画面から、ログアウトリンクを押すことでログアウト（logout）処理を行い、ログイン画面に遷移します。<code>public\admin\logout.php</code>に対するテストクラス<code>tests\public\admin\LogoutPageTest.php</code>を以下の通り作成します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -2287,8 +2336,9 @@ final class LogoutPageTest extends TestCase
 
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-<code>public\admin\logout.php</code>をまだ作成していないため、テストは失敗となります。</p>
+<code>public\admin\logout.php</code>をまだ作成していないため、テストは失敗します。</p>
 <h3 id="item-2-12-2">ログアウトを処理する</h3>
 <p><code>public\admin\logout.php</code>を追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -2313,24 +2363,29 @@ exit;
 <p><code>public\admin\news_list.php</code>に、ログアウトリンクを追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-html">&lt;a href=&quot;logout.php&quot;&gt;ログアウト&lt;/a&gt;
 </code></pre>
-<p>ブラウザからログインし、お知らせ一覧画面にログアウトリンクが表示されることを確認します。ログアウトリンクを押下すると、ログイン画面が表示されることを確認します。この状態で、ブラウザURLに<code>URL</code>を入力して、お知らせ一覧画面を表示しようとしても、ログイン画面に戻ることを確認します。</p>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>ブラウザからログインし、お知らせ一覧画面にログアウトリンクが表示されることを確認してください。ログアウトリンクを押すと、ログイン画面が表示されることを確認してください。この状態で、ブラウザURLに<code>URL</code>を入力して、お知らせ一覧画面を表示しようとしても、ログイン画面に戻ることを確認してください。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <hr>
 <p>これで管理者がお知らせを編集するための基本的な機能は全て実装できました。次からは、入力値チェックやエラー処理、セキュリティ対策といった、システムに必要な機能を実装していきます。</p>
 <h2 id="item-2-13">メッセージ表示</h2>
 <h3 id="item-2-13-1">セッション経由のエラーメッセージ</h3>
 <p><code>SessionHelper::flushError</code> は、画面に表示するエラーメッセージをセッションに一時保存するためのメソッドです。最新の1件だけが保持（上書き）されます。取り出すときは<code>SessionHelper::getFlushError()</code>によりメッセージを取り出します。取り出したメッセージはセッションから破棄されます。</p>
-<p>メッセージのセット例。エラーを感知した時点でメッセージをセットしておきます。</p>
+
+<p>エラーを検出した時点で、次のようにメッセージを保存します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">SessionHelper::flushError(&quot;不正なIDです。&quot;);
 </code></pre>
-<p>メッセージの表示例。画面表示タイミングでメッセージがあれば1度だけ取り出して表示します。</p>
+
+<p>画面を表示するときに、保存されたメッセージを一度だけ取り出して表示します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;h3 style=&quot;color:red;&quot;&gt;&lt;?= Utility::h(SessionHelper::getFlushError()) ?&gt;&lt;/h3&gt;
 </code></pre>
 <h3 id="item-2-13-2">セッション経由の成功メッセージ</h3>
 <p><code>SessionHelper::flushSuccess</code>は、<code>SessionHelper::flushError</code> と同じ働きをしますが、別セッションに保存します。処理完了時に通知することを想定しています。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">SessionHelper::flushSuccess(&quot;お知らせを更新しました。&quot;);
 </code></pre>
-<p>画面表示タイミングでメッセージがあれば1度だけ取り出して表示します。</p>
+
+<p>画面を表示するときに、保存されたメッセージを一度だけ取り出して表示します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;h3 style=&quot;color:green;&quot;&gt;&lt;?= Utility::h(SessionHelper::getFlushSuccess()) ?&gt;&lt;/h3&gt;
 </code></pre>
 <h3 id="item-2-13-3">処理成功メッセージを表示する</h3>
@@ -2387,11 +2442,14 @@ $deleted = $news-&gt;delete((int)$id);
 SessionHelper::flushSuccess(&quot;お知らせを削除しました。&quot;);  // ★追加
 header(&#x27;Location: news_list.php&#x27;, true, 303);
 </code></pre>
-<p>ブラウザからお知らせの登録、変更、削除を行い、完了時にお知らせ一覧画面にそれぞれメッセージが表示されることを確認します。</p>
+
+<p>ブラウザからお知らせの登録、変更、削除を行い、完了時にお知らせ一覧画面にそれぞれメッセージが表示されることを確認してください。</p>
 <h2 id="item-2-14">入力チェック</h2>
 <h3 id="item-2-14-1">入力チェックについて</h3>
-<p>ユーザーが画面のフォーム備品を通じて送信するデータから、意図しない形式のものをあらかじめ検知し、エラーメッセージを表示します。<code>$_POST</code> / <code>$_GET </code>で送信されたデータを信用せず、必須チェック、文字数や数値、日付形式のチェックなどをおこないます。エラー検出時にエラーメッセージをセッションにセットし、適切な画面にリダイレクトします。</p>
-<p>このプロジェクトでは、以下の入力値チェックを行います：</p>
+
+<p>フォームから送信されたデータの形式を確認し、不正な場合はエラーメッセージを表示します。<code>$_POST</code> / <code>$_GET </code>で送信されたデータを信用せず、必須チェック、文字数や数値、日付形式のチェックなどをおこないます。エラー検出時にエラーメッセージをセッションにセットし、適切な画面にリダイレクトします。</p>
+
+<p>このプロジェクトでは、以下の入力チェックを行います。</p>
 <ul>
 <li>お知らせ編集（news_edit.php）→エラー時はお知らせ一覧（news_list.php）にエラーメッセージを表示する<ul>
 <li>クエリパラメータのIDが数値であること</li>
@@ -2700,10 +2758,12 @@ use Studiogau\Chandra\Support\SessionHelper;
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;h3 style=&quot;color:red;&quot;&gt;&lt;?= Utility::h(SessionHelper::getFlushError()) ?&gt;&lt;/h3&gt;
 &lt;h3 style=&quot;color:green;&quot;&gt;&lt;?= Utility::h(SessionHelper::getFlushSuccess()) ?&gt;&lt;/h3&gt;
 </code></pre>
-<p>ブラウザからお知らせの変更を行って確認する場合は、開発者ツールからHTMLを編集し、required属性を削除するなどの変更を行ったあとのあと、変更ボタンを押してください。お知らせ編集画面にエラーメッセージが表示されることを確認します。</p>
+
+<p>ブラウザからお知らせの変更を行って確認する場合は、開発者ツールからHTMLを編集し、required属性を削除するなどの変更を行ったあと、変更ボタンを押してください。お知らせ編集画面にエラーメッセージが表示されることを確認してください。</p>
 <h2 id="item-2-15">データの画面ごとのセッション保存</h2>
 <h3 id="item-2-15-1">セッションについて</h3>
-<p>お知らせの編集や登録時に、入力エラー等で入力画面に戻ってエラーメッセージを表示する場合、ユーザーが入力した内容を再現すると、操作感が良くなります。入力内容を画面ごとにセッションに保存し、表示時に取り出しましょう。以下の通り機能を追加します。</p>
+
+<p>お知らせの編集や登録時に、入力エラー等で入力画面に戻る場合は、エラーメッセージとともに入力内容を再表示すると、再入力の手間を省けます。入力内容を画面ごとにセッションに保存し、表示時に取り出しましょう。以下の通り機能を追加します。</p>
 <p>お知らせ更新リクエスト（<code>public\admin\news_update.php</code>）: エラー時に入力値をセッションに保存する<br />
 お知らせ編集画面（<code>public\admin\news_edit.php</code>）: セッションに保存された値がある場合は画面表示する</p>
 <p>お知らせ登録画面（<code>public\admin\news_create.php</code>）: エラー時に入力値をセッションに保存する<br />
@@ -2763,8 +2823,9 @@ public function testNewsUpdatePageRestoresPostedValuesAfterValidationError(): vo
 }
 
 </code></pre>
+
 <p>ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行します。<br />
-結果が失敗することを確認します。</p>
+テストが失敗することを確認してください。</p>
 <h3 id="item-2-15-3">お知らせの編集画面に入力値を再現する</h3>
 <p><code>public\admin\news_edit.php</code>を以下の通り変更します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">&lt;?php
@@ -2804,7 +2865,8 @@ if (is_array($sessionNewsData)) {
 // 以下省略
 ?&gt;
 </code></pre>
-<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認します。</p>
+
+<p>【テスト】ターミナルから<code>cafechandra</code>ディレクトリに移動し、PHPUnitを実行して、テストが成功することを確認してください。</p>
 <h2 id="item-2-16">例外処理</h2>
 <h3 id="item-2-16-1">例外処理について</h3>
 <p>DB処理やログイン処理では、エラーが発生することがあります。<br />
@@ -2853,7 +2915,8 @@ try {
     exit;
 }
 </code></pre>
-<p><a href="http://localhost/cafechandra/public/admin/news_edit.php?id=12345">http://localhost/cafechandra/public/admin/news_edit.php?id=12345</a>といった、IDとして存在しない数値をパラメータ指定してブラウザ表示すると、お知らせ一覧画面に「対象のお知らせが見つかりません。」メッセージが表示されることを確認します。</p>
+
+<p><a href="http://localhost/cafechandra/public/admin/news_edit.php?id=12345">http://localhost/cafechandra/public/admin/news_edit.php?id=12345</a>といった、IDとして存在しない数値をパラメータ指定してブラウザ表示すると、お知らせ一覧画面に「対象のお知らせが見つかりません。」メッセージが表示されることを確認してください。</p>
 <h3 id="item-2-16-4">【テスト】「ログイン時の例外処理」のテスト</h3>
 <p><code>tests\public\admin\loginPageTest.php</code>に、以下のテストケースを追加します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">public function testLoginPageRedirectsToIndexWhenAuthenticationFails(): void
@@ -2906,7 +2969,8 @@ $auth-&gt;login($credentials, $attempt);
 <p>冒頭で必要なクラスを読み込んでおきます。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">use Studiogau\Chandra\Auth\AuthException;
 </code></pre>
-<p>ログイン画面から、間違ったパスワード等を入力してログインボタンを押した場合、### ログインID、または、パスワードを正しく入力してください」メッセージが表示されることを確認します。</p>
+
+<p>ログイン画面で間違ったパスワードを入力し、ログインボタンを押してください。「ログインID、または、パスワードを正しく入力してください」と表示されることを確認してください。</p>
 <h2 id="item-2-17">CSRFトークン</h2>
 <h3 id="item-2-17-1">CSRFトークンについて</h3>
 <p>Chandraの<code>Utility::validateCsrfToken</code> は、POST 送信された CSRF トークンがセッションに保存された正しいトークンかどうかを検証するメソッドです。  POST送信する場合は、画面にCSRFトークンを生成し、一緒にPOSTするようにします。POST値を受け取ったロジック側は、まずCSRFトークンの妥当性を検証することで、データの改ざんがないことを確認します。</p>
@@ -3121,11 +3185,13 @@ if (!$currentUser || !$currentUser-&gt;can(&#x27;news_list&#x27;)) {
 	exit;
 }
 </code></pre>
-<p>ブラウザでログイン時、usersテーブルのpermissionsカラムの値から、news_listを削除すると、ログイン後に「この画面を表示する権限がありません」文字が表示されることを確認します。</p>
+
+<p>ブラウザでログイン時、usersテーブルのpermissionsカラムの値から、news_listを削除すると、ログイン後に「この画面を表示する権限がありません」文字が表示されることを確認してください。</p>
 
 
 <h3 id="item-2-18-4">【テスト】「監査列にログインユーザーを反映する」のテスト</h3>
-<p><code>tests\public\admin\newsInsertPageTest.php</code>の、testNewsInsertPageInsertsNewsTableWithPostedValuesテストメソッドにで、created_byカラムも検証対象とするよう修正します。</p>
+
+<p><code>tests\public\admin\newsInsertPageTest.php</code>の、testNewsInsertPageInsertsNewsTableWithPostedValuesテストメソッドで、created_byカラムも検証対象とするよう修正します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">
 public function testNewsInsertPageInsertsNewsTableWithPostedValues(): void
 {
@@ -3144,7 +3210,8 @@ public function testNewsInsertPageInsertsNewsTableWithPostedValues(): void
 }
 </code></pre>
 
-<p><code>tests\public\admin\newsUpdatePageTest.php</code>の、testNewsUpdatePageUpdatesNewsTableWithPostedValuesテストメソッドにで、updated_byカラムも検証対象とするよう修正します。</p>
+
+<p><code>tests\public\admin\newsUpdatePageTest.php</code>の、testNewsUpdatePageUpdatesNewsTableWithPostedValuesテストメソッドで、updated_byカラムも検証対象とするよう修正します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">
 public function testNewsUpdatePageUpdatesNewsTableWithPostedValues(): void
 {

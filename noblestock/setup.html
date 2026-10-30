@@ -4,7 +4,8 @@
 <title>Windowsでの導入手順 | Noblestock | スタジオがう</title><meta name="description" content="GitHubから取得して、Windowsのlocalhostでログインするまで。">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="stylesheet" href="../css/guide.css">
-<link rel="stylesheet" href="../css/code-highlight.css?v=2"></head><body>
+<link rel="stylesheet" href="../css/code-highlight.css?v=2">
+</head><body>
 <nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="サイトメニュー">
 <div class="container-fluid"><a class="navbar-brand" href="../index.html">スタジオがう</a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="メニューを開く"><span class="navbar-toggler-icon"></span></button>
@@ -51,10 +52,12 @@ git clone https://github.com/learnchi/noblestock.git noblestock</code></pre>
 <pre><code>cd /d C:\xampp\htdocs\noblestock
 composer install</code></pre>
 <p><code>composer install</code>で、Chandra、Excelの入出力、バーコード生成などに必要なライブラリを<code>vendor</code>にインストールします。</p>
-<p>以下のコマンドで、PHPのバージョンや拡張機能がライブラリの要件を満たしているか確認します。</p>
+
+<p>以下のコマンドで、PHPのバージョンや拡張機能がライブラリの要件を満たしているか確認してください。</p>
 <pre><code>composer check-platform-reqs</code></pre>
 <h3>エラーが出る場合</h3>
-<p>PHP拡張の不足の場合、<code>composer install</code>コマンドがエラーとなります。この場合は、<code>C:\xampp\php\php.ini</code>で該当する拡張を有効にします。</p>
+
+<p>PHP拡張が不足している場合、<code>composer install</code>コマンドがエラーとなります。この場合は、<code>C:\xampp\php\php.ini</code>で該当する拡張を有効にします。</p>
 <h4>例1 gdが不足している</h4>
 <p>gdはExcel内の画像処理や画像サイズの取得などで利用しています。以下のようなエラーが出力される場合、gdの拡張が必要です。</p>
 <pre><code>phpoffice/phpspreadsheet 2.4.3 requires ext-gd * -&gt; it is missing from your system. Install or enable PHP&#x27;s gd extension.</code></pre>
@@ -71,7 +74,8 @@ composer install</code></pre>
 その後、<code>composer install</code>コマンドを改めて実行します。</p>
 <h4>例2 zipが不足している</h4>
 <pre><code>phpoffice/phpspreadsheet[2.1.18, ..., 2.4.7] require ext-zip * -&gt; it is missing from your system. Install or enable PHP&#x27;s zip extension.</code></pre>
-<p>この場合は、例1のようにを開き、以下の設定になるように編集します。</p>
+
+<p>この場合は、例1と同じく<code>C:\xampp\php\php.ini</code>を開き、以下の設定を有効にしてください。</p>
 <pre><code>extension=zip</code></pre>
 <p>Apacheの再起動後、<code>composer install</code>コマンドを実行します。</p>
 </section>
@@ -86,10 +90,10 @@ composer install</code></pre>
 </section>
 <section id="config">
 <h2>5. DB接続を設定する</h2>
-<p>DB接続設定の例が、<code>config\dbconfig.sample.ini</code>です。実際に動作させる場合はこの設定をコピーして利用してください。
-コマンドプロンプトでサンプル設定をコピーします。</p>
-<pre><code>copy config\dbconfig.sample.ini config\dbconfig.ini</code></pre>
-<p><code>config\dbconfig.ini</code>をテキストエディターで開き、接続先を設定します。</p>
+
+<p>DB接続設定のサンプルは、<code>config\dbconfig.sample.ini</code>です。このファイルを<code>config\dbconfig.ini</code>としてコピーし、以下の通り接続先を設定してください。</p>
+
+
 <pre><code>dbhost=127.0.0.1
 dbuser=root
 dbpass=[rootのパスワード]

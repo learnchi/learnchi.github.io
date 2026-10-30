@@ -10,7 +10,8 @@
         <link rel="stylesheet" href="../css/guide.css">
 
         <meta name="description" content="PHPUnitで単体・データベース・HTTP機能テストを実践します。">
-    </head>
+
+</head>
 <body>
 <nav class="navbar navbar-expand-md bg-body-tertiary">
             <div class="container-fluid">
@@ -63,6 +64,7 @@
 <article class="col-lg-9 guide-content">
 
 
+
 <h2 id="test-section-1">1 Webアプリケーションのテストについて</h2>
 <p>このドキュメントでは、Chandraを使って作成したWebアプリケーションをPHPUnitでテストする方法を紹介します。NobleStockを題材に、アプリに実装した入力チェック、データの保存、画面遷移、アクセス制御などが期待どおりに動作することを確認します。Chandraを利用する処理も、アプリ側の設定や呼び出しを含めてテストします。</p>
 <p>NobleStockの導入は、<a href="../noblestock/setup.html">Windowsでの導入手順</a>を参照してください。GitHubからの取得、DB設定、localhostでのログインまでを案内しています。</p>
@@ -97,10 +99,11 @@
 <p><code>composer.json</code>の<code>require-dev</code>にこれらのパッケージが追加されます。</p>
 <p>テストクラスでも名前空間を利用できるように、<code>autoload-dev</code>も追加します。<code>Noblestock\Tests\</code>名前空間を、<code>tests</code>ディレクトリへ対応させます。
 以下は<code>composer.json</code>の抜粋です。<code>require-dev</code>と<code>autoload-dev</code>について確認してください。</p>
+
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-json">{
     &quot;name&quot;: &quot;studiogau/noblestock&quot;,
     &quot;require&quot;: {
-        &quot;studiogau/chandra&quot;: &quot;^0.2.0&quot;
+        &quot;studiogau/chandra&quot;: &quot;0.3.0&quot;
     },
     &quot;require-dev&quot;: {
         &quot;phpunit/phpunit&quot;: &quot;^11.5&quot;,
@@ -183,9 +186,9 @@ final class SampleTest extends TestCase
     DEFAULT CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 </code></pre>
-<p>次に、テスト用のテーブルをコードから自動作成するためのSQLファイルを用意します。doc/create_db_tables.sql ( <a href="https://github.com/learnchi/noblestock/blob/main/doc/create_db_tables.sql">https://github.com/learnchi/noblestock/blob/main/doc/create_db_tables.sql</a> ) をコピーし、以下のファイル名で保存してください。</p>
-<pre class="bg-body-tertiary border rounded p-3"><code>tests/Fixtures/schema.sql
-</code></pre>
+
+<p>テスト用テーブルの自動作成に使うSQLファイルを用意します。<a href="https://github.com/learnchi/noblestock/blob/main/doc/create_db_tables.sql"><code>doc/create_db_tables.sql</code></a>を<code>tests/Fixtures/schema.sql</code>としてコピーしてください。</p>
+
 <p>この<code>schema.sql</code>では、テスト用データベースの既存テーブルをデータごと削除して作り直します。その後、別途用意する<code>testdata.sql</code>でテスト用データを登録します。
 テスト時に繰り返し実行する想定となるため、このSQLファイルを以下の通り編集します。</p>
 <ul>
@@ -204,7 +207,8 @@ CREATE TABLE users (
 -- 以降も各テーブルのDROP TABLE文とCREATE TABLE文を記述
 </code></pre>
 <h3 id="test-section-6">開発用とテスト用のDB設定を作成する</h3>
-<p>データベース設定は、<code>config\dbconfig.sample.ini</code> から、 <code>config\dbconfig.ini</code> を作成することを前提にしています。本ドキュメントでは、DB接続設定を、開発用とテスト用に分けます。</p>
+
+<p><code>config\dbconfig.sample.ini</code>を<code>config\dbconfig.ini</code>としてコピーしてください。このガイドでは、DB接続設定を開発用とテスト用に分けます。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code>config
 ├─dbconfig.development.ini
 ├─dbconfig.ini
@@ -315,7 +319,8 @@ final class UtilCommonTest extends TestCase
 <p>ターミナルから以下のコマンドを実行して、テストを実施します。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-shell">vendor\bin\phpunit tests\Util\UtilCommonTest.php
 </code></pre>
-<p>次のような表示を確認します。</p>
+
+<p>次のような表示を確認してください。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-shell">OK (1 test, 1 assertion)
 </code></pre>
 <p>このテストでは、アサーション<code>assertTrue()</code>を使って、<code>UtilCommon::isValidPassword()</code>が<code>true</code>を返すことを確認しています。以降の例では、<code>false</code>の確認に<code>assertFalse()</code>、値と型の一致の確認に<code>assertSame()</code>も使用します。</p>
@@ -775,7 +780,8 @@ exit($exitCode);
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-shell"># スクリプトの動作を確認する
 php tests/run.php tests/SampleTest.php
 </code></pre>
-<p>終了後に<code>dbconfig.ini</code>が元へ戻っていること、<code>dbconfig.phpunit.bak</code>が残っていないことを確認します。<code>noblestock_test</code>にはテーブルと初期データが作成され、開発用DBは変更されていないことも確認してください。</p>
+
+<p>終了後に<code>dbconfig.ini</code>が元へ戻っていること、<code>dbconfig.phpunit.bak</code>が残っていないことを確認してください。<code>noblestock_test</code>にはテーブルと初期データが作成され、開発用DBは変更されていないことも確認してください。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-shell"># すべてのテストを実行する
 php tests/run.php
 </code></pre>
@@ -1124,7 +1130,8 @@ public function testUserCanBeDeleted(): void
 <li>PHPUnitがレスポンスを検証する</li>
 </ol>
 <p>クラスを直接呼び出す単体テストとは異なり、リクエストからレスポンスまでの流れを一貫して確認できます。</p>
-<p> HTTP機能テストは、第2章でインストールしたSymfony BrowserKitとSymfony HttpClientを使用します。Symfony BrowserKitには、HTTP通信に対応した<code>HttpBrowser</code>クラスが含まれています。このクラスはWebサーバーへHTTPリクエストを送信したり、レスポンスやHTMLを調べたりするためのテスト用クライアントです。一般的なWebブラウザーとは異なり、JavaScriptを実行したり画面を描画したりはしません。JavaScriptによる画面操作や見た目そのものの確認は、このテストの対象外であることに注意してください。</p>
+
+<p>HTTP機能テストには、第2章でインストールしたSymfony BrowserKitとSymfony HttpClientを使います。BrowserKitの<code>HttpBrowser</code>クラスでWebサーバーへリクエストを送り、レスポンスやHTMLを調べます。JavaScriptの実行や画面の描画には対応していないため、JavaScriptによる操作や画面の見た目は別途確認してください。</p>
 <p>HTTP機能テストは、次のディレクトリへ配置します。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-text">tests
 ├─Database
@@ -1710,7 +1717,8 @@ private function sessionId(): string
 </tr>
 </tbody></table>
 </div>
-<p>テスト専用データベースのユーザーなので、テストコードへパスワードを記述しています。実際に運用しているユーザーのパスワードをテストコードに記述しないよう注意が必要です。</p>
+
+<p>テスト専用データベースのユーザーなので、テストコードへパスワードを記述しています。実際に運用しているユーザーのパスワードをテストコードに記述しないよう注意してください。</p>
 <h3 id="test-section-52">ログインとセッションのテストクラスを作る</h3>
 <p><code>tests/Http/LoginSessionTest.php</code>を作成します。</p>
 <p>各テストで新しい<code>HttpBrowser</code>を使う基本部分を用意します。このクラスへ、ログイン成功・失敗、セッションの継続、ログアウトのテストを追加します。後半のログイン試行制限のテストでは、DB接続と専用データの後片付けも追加します。</p>
@@ -2410,7 +2418,8 @@ public function test_forbidden_response_does_not_expose_internal_information(): 
 }
 </code></pre>
 <h3 id="test-section-72">セキュリティテストで確認する範囲</h3>
-<p>HTTP機能テストは、すべての脆弱性を検出できるわけではないものの、アプリケーションのセキュリティ機能が期待どおりに動作することの確認が可能です。この章のテストで確認している範囲は、次の通りです。</p>
+
+<p>HTTP機能テストでは、アプリケーションのセキュリティ機能が期待どおりに動作するかを確認できます。ただし、すべての脆弱性を検出できるわけではありません。この章のテストで確認している範囲は、次の通りです。</p>
 <div class="table-responsive"><table class="table table-bordered table-sm align-middle">
 <thead>
 <tr>
@@ -2578,7 +2587,8 @@ public function test_login_page_text_is_displayed(): void
 </div>
 <p><code>normalize-space(.)</code>は、要素のテキストの前後の空白を取り除き、連続する空白を1つにまとめます。空白を揃え、見出しの文字列を比較しています。</p>
 <h3 id="test-section-77">inputの値と入力エラーを確認する</h3>
-<p>第9章では、入力エラー時に入力画面へ戻ることを確認しました。ここでは、値が再表示されていることに加えて、対象の入力項目にエラー用クラスが付いていることと、その項目に対応するメッセージを確認します。</p>
+
+<p>第9章では、入力エラー時に入力画面へ戻ることを確認しました。ここでは、値が再表示されていることに加えて、対象の入力項目にエラー用クラスが付くことと、対応するエラーメッセージを確認します。</p>
 <p>Noblestockでは、Bootstrapの機能を利用して、エラー項目を<code>is-invalid</code>クラスにより明示しています。詳しくは、<a href="https://getbootstrap.jp/docs/5.3/forms/validation/">https://getbootstrap.jp/docs/5.3/forms/validation/</a> を参照してください。</p>
 <p>ユーザー登録画面（<code>user_create.php</code>）では、ログインIDの入力項目が以下のHTMLで出力されます。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-html">&lt;div class=&quot;col-sm-10&quot;&gt;
@@ -2586,7 +2596,8 @@ public function test_login_page_text_is_displayed(): void
 	&lt;div class=&quot;invalid-feedback&quot;&gt;ログインIDは3～16文字の半角英数字またはハイフンで入力してください&lt;/div&gt;
 &lt;/div&gt;
 </code></pre>
-<p>ユーザーIDに&#39;ab&#39;を入力してFORM送信すると、バリデーションにより、以下のHTMLが出力されます。</p>
+
+<p>ログインIDに<code>ab</code>を入力してフォームを送信すると、入力チェックによって以下のHTMLが出力されます。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-html">&lt;div class=&quot;col-sm-10&quot;&gt;
         &lt;input type=&quot;text&quot; class=&quot;form-control form-control-sm is-invalid&quot; id=&quot;login_id&quot; name=&quot;login_id&quot; minlength=&quot;3&quot; maxlength=&quot;16&quot; pattern=&quot;[0-9A-Za-z-]+&quot; value=&quot;ab&quot; required&gt;
         &lt;div class=&quot;invalid-feedback&quot;&gt;ログインIDは3～16文字の半角英数字またはハイフンで入力してください&lt;/div&gt;
@@ -2651,7 +2662,8 @@ public function test_invalid_login_id_and_its_error_are_displayed(): void
 クラス名の検索では、<code>class</code>属性に複数のクラス名が入ることを考慮します。<code>concat()</code>で前後に空白を補い、前後に空白を入れた状態のクラス名を検索対象とすることで照合します。</p>
 <p><code>following-sibling::div</code>で入力項目より後の兄弟要素を探し、<code>invalid-feedback</code>クラスを持つ要素のメッセージを確認します。実際に表示される色や配置はブラウザーで確認してください。</p>
 <h3 id="test-section-78">確認画面の表の内容を確認する</h3>
-<p>入力チェックが正常に通ると、ユーザー登録確認画面（<code>user_confirm.php</code>）に遷移し、入力値を出力します。正常に確認画面が表示されることテストします。</p>
+
+<p>入力チェックが正常に通ると、ユーザー登録確認画面（<code>user_confirm.php</code>）に遷移し、入力値を出力します。確認画面が正常に表示されることをテストします。</p>
 <p><code>ResponseContentTest</code>クラスへ、次のテストメソッドを追加します。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-php">/**
  * 確認画面のユーザー名とメールが入力内容と一致する。
@@ -3287,7 +3299,8 @@ public function test_user_list_can_be_downloaded_as_xlsx(): void
 <hr>
 <h2 id="test-section-90">14 HTTPテストの共通部分をまとめる</h2>
 <p>ここまでのHTTPテストでは、各クラスに同じ処理を繰り返し記述してきました。この章では、それらを<code>WebTestCase</code>クラスにまとめ、各テストクラスから継承して使えるようにします。</p>
-<p>共通化するのは、公開URLの指定、<code>HttpBrowser</code>の作成、ログイン処理です。また、テスト用DBへの接続と接続先の確認も、このクラスで行い、必要な子クラスから同じ接続を使えるようにします。テスト対象のユーザー作成や削除、一時ファイルの後片付けといった、テスト対象に固有の準備・操作・検証は、引き続き各テストクラスで管理します。</p>
+
+<p>公開URLの指定、<code>HttpBrowser</code>の作成、ログイン処理を共通化します。テスト用DBへの接続と接続先の確認もこのクラスで行い、子クラスから同じ接続を使えるようにします。テスト用ユーザーの作成・削除や一時ファイルの後片付けなど、各テストに固有の処理は引き続き各クラスで行います。</p>
 <h3 id="test-section-91">WebTestCaseを作成する</h3>
 <p>HTTPテストの共通処理をまとめる基底クラスとして、<code>tests/Support/WebTestCase.php</code>を作成します。各テストクラスは、このクラスを継承して使います。</p>
 <p>第2章の<code>autoload-dev</code>設定により、<code>tests/Support</code>は<code>Noblestock\Tests\Support</code>名前空間に対応します。<code>phpunit.xml</code>のbootstrapは、これまでどおり<code>vendor/autoload.php</code>を使用します。</p>
@@ -3412,7 +3425,8 @@ final class LoginPageTest extends WebTestCase
 </code></pre>
 <p><code>WebTestCase</code>クラスを継承することで、テストクラス内の<code>PUBLIC_URL</code>、<code>$browser</code>、<code>setUp()</code>が不要になり、URLは<code>$this-&gt;url()</code>で指定できます。</p>
 <p>ほかのHTTPテストクラスも、同じように<code>WebTestCase</code>を継承できます。各クラスで独自の準備が必要な場合は、<code>setUp()</code>の先頭で<code>parent::setUp()</code>を呼び、その後に必要な処理を追加します。<code>setUpBeforeClass()</code>も同様です。</p>
-<p><code>UserFormTest</code>クラスと<code>UserFileTest</code>テストには、固有の準備と後片付けがあるため、<code>setUp()</code>と<code>tearDown()</code>をオーバーライドします。</p>
+
+<p><code>UserFormTest</code>クラスと<code>UserFileTest</code>クラスには、固有の準備と後片付けがあるため、<code>setUp()</code>と<code>tearDown()</code>をオーバーライドします。</p>
 <p>以下は<code>UserFormTest</code>クラスの抜粋です。</p>
 <pre class="bg-body-tertiary border rounded p-3"><code class="language-php">final class UserFormTest extends WebTestCase
 {

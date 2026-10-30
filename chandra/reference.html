@@ -10,7 +10,8 @@
         <link rel="stylesheet" href="../css/guide.css">
 
         <meta name="description" content="Chandraの機能・クラス・メソッドを目的別に確認できます。">
-    </head>
+
+</head>
 <body>
 <nav class="navbar navbar-expand-md bg-body-tertiary">
             <div class="container-fluid">
@@ -54,7 +55,7 @@
 <aside class="col-lg-3">
 <nav class="guide-toc" aria-label="このページの目次">
 <p class="fw-bold px-2">このページの内容</p>
-<a href="#item-3-1">はじめに</a><a href="#item-3-2">基本構成と前提</a><details class="guide-toc-details"><summary>基本構成と前提の詳細項目</summary><div><a href="#item-3-3">Chandra の主な機能</a><a href="#item-3-4">動作前提</a><a href="#item-3-5">Chandra を使用する場合の必須事項</a><a href="#item-3-6">設計上の前提</a></div></details><a href="#item-3-7">設定 / Config</a><details class="guide-toc-details"><summary>設定 / Configの詳細項目</summary><div><a href="#item-3-8">DB 設定</a><a href="#item-3-12">メール設定</a><a href="#item-3-13">fromConfiguredSource</a><a href="#item-3-14">fromIni</a><a href="#item-3-15">fromEnv</a><a href="#item-3-16">ChandraConst</a></div></details><a href="#item-3-17">Database</a><details class="guide-toc-details"><summary>Databaseの詳細項目</summary><div><a href="#item-3-18">Database の役割</a><a href="#item-3-19">接続の作成</a><a href="#item-3-20">読み取り系　fetchCount / fetchList / fetchOne</a><a href="#item-3-24">監査列</a><a href="#item-3-25">書き込み系　insert / update / delete</a><a href="#item-3-26">insert</a><a href="#item-3-27">update</a><a href="#item-3-28">delete</a><a href="#item-3-29">バインド値の指定方法</a><a href="#item-3-30">トランザクション</a><a href="#item-3-32">同時更新への対応</a><a href="#item-3-37">例外</a></div></details><a href="#item-3-44">認証</a><details class="guide-toc-details"><summary>認証の詳細項目</summary><div><a href="#item-3-45">AuthService</a><a href="#item-3-46">UserRepositoryInterface</a><a href="#item-3-47">LoginCredentials</a><a href="#item-3-48">LoginAttempt</a><a href="#item-3-49">LoginUser</a><a href="#item-3-50">LoginGuardInterface</a><a href="#item-3-51">assertCanAttempt()</a><a href="#item-3-52">recordSuccessfulLogin()</a><a href="#item-3-53">recordFailedLogin()</a><a href="#item-3-54">AuthService への登録</a><a href="#item-3-55">LoginGuardInterface の実装例</a><a href="#item-3-60">AuthService::login()</a><a href="#item-3-68">AuthService::checkUserSession()</a><a href="#item-3-69">AuthService::logout()</a><a href="#item-3-70">例外</a><a href="#item-3-71">例外をキャッチする例</a></div></details><a href="#item-3-72">認可</a><details class="guide-toc-details"><summary>認可の詳細項目</summary><div><a href="#item-3-73">permissions の持たせ方</a><a href="#item-3-74">UserRepositoryInterface で返す値</a><a href="#item-3-75">画面単位、または処理単位の認可の例</a><a href="#item-3-76">メニュー表示の制御の例</a><a href="#item-3-77">管理者のみ許可する例</a><a href="#item-3-78">対象データ単位の認可</a></div></details><a href="#item-3-79">Session</a><details class="guide-toc-details"><summary>Sessionの詳細項目</summary><div><a href="#item-3-80">メソッド一覧</a><a href="#item-3-81">session_start() について</a><a href="#item-3-82">セッションキーのプレフィックス</a><a href="#item-3-83">画面単位データ</a><a href="#item-3-84">setData()</a><a href="#item-3-85">getData()</a><a href="#item-3-86">delData()</a><a href="#item-3-87">clearDataExceptFunc()</a><a href="#item-3-88">clearData()</a><a href="#item-3-89">ログインユーザー情報</a><a href="#item-3-90">setUser()</a><a href="#item-3-91">getUser()</a><a href="#item-3-92">フラッシュメッセージ</a><a href="#item-3-93">flushError()</a><a href="#item-3-94">hasFlushError()</a><a href="#item-3-95">getFlushError()</a><a href="#item-3-96">flushSuccess()</a><a href="#item-3-97">hasFlushSuccess()</a><a href="#item-3-98">getFlushSuccess()</a><a href="#item-3-99">preferences</a><a href="#item-3-100">setPref()</a><a href="#item-3-101">getPref()</a><a href="#item-3-102">delPref()</a><a href="#item-3-103">clearPref()</a><a href="#item-3-104">master</a><a href="#item-3-105">setMaster()</a><a href="#item-3-106">getMaster()</a><a href="#item-3-107">getMasterList()</a><a href="#item-3-108">セッション ID 再生成</a><a href="#item-3-109">regenerateSessionId()</a><a href="#item-3-110">セッションの破棄・無効化</a><a href="#item-3-111">delSessionAll()</a><a href="#item-3-112">invalidateSession()</a></div></details><a href="#item-3-113">CSRF</a><details class="guide-toc-details"><summary>CSRFの詳細項目</summary><div><a href="#item-3-114">scope とは</a><a href="#item-3-115">メソッド一覧</a><a href="#item-3-116">HTML フォームで使う</a><a href="#item-3-117">renderCsrfHiddenInput()</a><a href="#item-3-118">POST 時に検証する</a><a href="#item-3-119">validatePostedCsrfToken()</a><a href="#item-3-120">validateCsrfToken()</a><a href="#item-3-121">AJAX で使う</a><a href="#item-3-122">renderCsrfContainer()</a><a href="#item-3-123">issueCsrfPostFields()</a><a href="#item-3-124">CSRF token を個別に発行する</a><a href="#item-3-125">issueCsrfToken()</a><a href="#item-3-126">CSRF フィールド名を取得する</a><a href="#item-3-127">getCsrfFieldName()</a><a href="#item-3-128">getCsrfScopeFieldName()</a></div></details><a href="#item-3-129">Utility</a><details class="guide-toc-details"><summary>Utilityの詳細項目</summary><div><a href="#item-3-130">メソッド一覧</a><a href="#item-3-131">出力エスケープ</a><a href="#item-3-132">h()</a><a href="#item-3-133">文字列置換 helper</a><a href="#item-3-134">replaceStr()</a><a href="#item-3-135">replacePlaceholders()</a><a href="#item-3-136">入力チェック</a><a href="#item-3-137">checkNumeric()</a><a href="#item-3-138">checkAlphanumeric()</a><a href="#item-3-139">checkDuplicate()</a><a href="#item-3-140">画像ファイル helper</a><a href="#item-3-141">checkImageName()</a><a href="#item-3-142">checkImageFileSize()</a><a href="#item-3-143">checkImageCreate()</a><a href="#item-3-144">creatSmallImage()</a><a href="#item-3-145">creatImageSize()</a><a href="#item-3-146">creatImageSize34()</a><a href="#item-3-147">ファイル一覧 helper</a><a href="#item-3-148">getFileName()</a></div></details><a href="#item-3-149">Cookie</a><details class="guide-toc-details"><summary>Cookieの詳細項目</summary><div><a href="#item-3-150">メソッド一覧</a><a href="#item-3-151">Cookie を作成する</a><a href="#item-3-152">make()</a><a href="#item-3-153">Cookie を取得する</a><a href="#item-3-154">get()</a><a href="#item-3-155">Cookie を削除する</a><a href="#item-3-156">forget()</a><a href="#item-3-157">既定のオプション</a><a href="#item-3-158">利用上の注意</a></div></details><a href="#item-3-159">Logger</a><details class="guide-toc-details"><summary>Loggerの詳細項目</summary><div><a href="#item-3-160">Logger の作成</a><a href="#item-3-161">基本的な使い方</a><a href="#item-3-162">ログレベル</a><a href="#item-3-163">debug()</a><a href="#item-3-164">info()</a><a href="#item-3-165">warn()</a><a href="#item-3-166">error()</a><a href="#item-3-167">fatal()</a><a href="#item-3-168">出力する最小レベルを指定する</a><a href="#item-3-169">任意のログディレクトリを指定する</a><a href="#item-3-170">Database / AuthService との連携</a><a href="#item-3-171">例外処理でログを使う</a><a href="#item-3-172">ログに出してはいけない情報</a><a href="#item-3-173">Database / Auth との連携</a></div></details><a href="#item-3-174">例外処理 / エラーハンドリング</a><details class="guide-toc-details"><summary>例外処理 / エラーハンドリングの詳細項目</summary><div><a href="#item-3-175">Chandra で扱う例外</a><a href="#item-3-176">catch の順序</a><a href="#item-3-177">ログレベルの使い分け</a><a href="#item-3-178">DB 取得時の例外処理</a><a href="#item-3-179">DB 更新時の例外処理</a><a href="#item-3-180">トランザクション中の例外処理</a><a href="#item-3-181">認証処理の例外処理</a><a href="#item-3-182">入力エラーとシステムエラーを分ける</a><a href="#item-3-183">リダイレクトと exit</a><a href="#item-3-184">例外を再スローする場合</a><a href="#item-3-185">エラーページを表示する場合</a></div></details><a href="#item-3-186">索引</a>
+<a href="#item-3-1">はじめに</a><a href="#item-3-2">基本構成と前提</a><details class="guide-toc-details"><summary>基本構成と前提の詳細項目</summary><div><a href="#item-3-3">Chandra の主な機能</a><a href="#item-3-4">動作前提</a><a href="#item-3-5">Chandra を使用する場合の必須事項</a><a href="#item-3-6">設計上の前提</a></div></details><a href="#item-3-7">設定 / Config</a><details class="guide-toc-details"><summary>設定 / Configの詳細項目</summary><div><a href="#item-3-8">DB 設定</a><a href="#item-3-12">メール設定</a><a href="#item-3-13">fromConfiguredSource</a><a href="#item-3-14">fromIni</a><a href="#item-3-15">fromEnv</a><a href="#item-3-16">ChandraConst</a></div></details><a href="#item-3-17">Database</a><details class="guide-toc-details"><summary>Databaseの詳細項目</summary><div><a href="#item-3-18">Database の役割</a><a href="#item-3-19">接続の作成</a><a href="#item-3-20">読み取り系　fetchCount / fetchList / fetchOne</a><a href="#item-3-24">監査列</a><a href="#item-3-25">書き込み系　insert / update / delete</a><a href="#item-3-26">insert</a><a href="#item-3-27">update</a><a href="#item-3-28">delete</a><a href="#item-3-29">バインド値の指定方法</a><a href="#item-3-30">トランザクション</a><a href="#item-3-32">同時更新への対応</a><a href="#item-3-37">例外</a></div></details><a href="#item-3-44">認証</a><details class="guide-toc-details"><summary>認証の詳細項目</summary><div><a href="#item-3-45">AuthService</a><a href="#item-3-46">UserRepositoryInterface</a><a href="#item-3-47">LoginCredentials</a><a href="#item-3-48">LoginAttempt</a><a href="#item-3-49">LoginUser</a><a href="#item-3-50">LoginGuardInterface</a><a href="#item-3-51">assertCanAttempt()</a><a href="#item-3-52">recordSuccessfulLogin()</a><a href="#item-3-53">recordFailedLogin()</a><a href="#item-3-54">AuthService への登録</a><a href="#item-3-55">LoginGuardInterface の実装例</a><a href="#item-3-60">AuthService::login()</a><a href="#item-3-68">AuthService::checkUserSession()</a><a href="#item-3-69">AuthService::logout()</a><a href="#item-3-70">例外</a><a href="#item-3-71">例外をキャッチする例</a></div></details><a href="#item-3-72">認可</a><details class="guide-toc-details"><summary>認可の詳細項目</summary><div><a href="#item-3-73">permissions の持たせ方</a><a href="#item-3-74">UserRepositoryInterface で返す値</a><a href="#item-3-75">画面単位、または処理単位の認可の例</a><a href="#item-3-76">メニュー表示の制御の例</a><a href="#item-3-77">管理者のみ許可する例</a><a href="#item-3-78">対象データ単位の認可</a></div></details><a href="#item-3-79">Session</a><details class="guide-toc-details"><summary>Sessionの詳細項目</summary><div><a href="#item-3-80">メソッド一覧</a><a href="#item-3-81">session_start() について</a><a href="#item-3-82">セッションキーのプレフィックス</a><a href="#item-3-83">画面単位データ</a><a href="#item-3-84">setData()</a><a href="#item-3-85">getData()</a><a href="#item-3-86">delData()</a><a href="#item-3-87">clearDataExceptFunc()</a><a href="#item-3-88">clearData()</a><a href="#item-3-89">ログインユーザー情報</a><a href="#item-3-90">setUser()</a><a href="#item-3-91">getUser()</a><a href="#item-3-92">フラッシュメッセージ</a><a href="#item-3-93">flushError()</a><a href="#item-3-94">hasFlushError()</a><a href="#item-3-95">getFlushError()</a><a href="#item-3-96">flushSuccess()</a><a href="#item-3-97">hasFlushSuccess()</a><a href="#item-3-98">getFlushSuccess()</a><a href="#item-3-99">preferences</a><a href="#item-3-100">setPref()</a><a href="#item-3-101">getPref()</a><a href="#item-3-102">delPref()</a><a href="#item-3-103">clearPref()</a><a href="#item-3-104">master</a><a href="#item-3-105">setMaster()</a><a href="#item-3-106">getMaster()</a><a href="#item-3-107">getMasterList()</a><a href="#item-3-108">セッション ID 再生成</a><a href="#item-3-109">regenerateSessionId()</a><a href="#item-3-110">セッションの破棄・無効化</a><a href="#item-3-111">delSessionAll()</a><a href="#item-3-112">invalidateSession()</a></div></details><a href="#item-3-113">CSRF</a><details class="guide-toc-details"><summary>CSRFの詳細項目</summary><div><a href="#item-3-114">scope とは</a><a href="#item-3-115">メソッド一覧</a><a href="#item-3-116">HTML フォームで使う</a><a href="#item-3-117">renderCsrfHiddenInput()</a><a href="#item-3-118">POST 時に検証する</a><a href="#item-3-119">validatePostedCsrfToken()</a><a href="#item-3-120">validateCsrfToken()</a><a href="#item-3-121">AJAX で使う</a><a href="#item-3-122">renderCsrfContainer()</a><a href="#item-3-123">issueCsrfPostFields()</a><a href="#item-3-124">CSRF token を個別に発行する</a><a href="#item-3-125">issueCsrfToken()</a><a href="#item-3-126">CSRF フィールド名を取得する</a><a href="#item-3-127">getCsrfFieldName()</a><a href="#item-3-128">getCsrfScopeFieldName()</a></div></details><a href="#item-3-129">Utility</a><details class="guide-toc-details"><summary>Utilityの詳細項目</summary><div><a href="#item-3-130">メソッド一覧</a><a href="#item-3-131">出力エスケープ</a><a href="#item-3-132">h()</a><a href="#item-3-133">文字列置換 helper</a><a href="#item-3-134">replaceStr()</a><a href="#item-3-135">replacePlaceholders()</a><a href="#item-3-136">入力チェック</a><a href="#item-3-137">checkNumeric()</a><a href="#item-3-138">checkAlphanumeric()</a><a href="#item-3-139">checkDuplicate()</a><a href="#item-3-140">画像ファイル helper</a><a href="#item-3-141">checkImageName()</a><a href="#item-3-142">checkImageFileSize()</a><a href="#item-3-143">checkImageCreate()</a><a href="#item-3-144">createSmallImage()</a><a href="#item-3-145">createImageSize()</a><a href="#item-3-146">createImageSize34()</a><a href="#item-3-147">ファイル一覧 helper</a><a href="#item-3-148">getFileName()</a></div></details><a href="#item-3-149">Cookie</a><details class="guide-toc-details"><summary>Cookieの詳細項目</summary><div><a href="#item-3-150">メソッド一覧</a><a href="#item-3-151">Cookie を作成する</a><a href="#item-3-152">make()</a><a href="#item-3-153">Cookie を取得する</a><a href="#item-3-154">get()</a><a href="#item-3-155">Cookie を削除する</a><a href="#item-3-156">forget()</a><a href="#item-3-157">既定のオプション</a><a href="#item-3-158">利用上の注意</a></div></details><a href="#item-3-159">Logger</a><details class="guide-toc-details"><summary>Loggerの詳細項目</summary><div><a href="#item-3-160">Logger の作成</a><a href="#item-3-161">基本的な使い方</a><a href="#item-3-162">ログレベル</a><a href="#item-3-163">debug()</a><a href="#item-3-164">info()</a><a href="#item-3-165">warn()</a><a href="#item-3-166">error()</a><a href="#item-3-167">fatal()</a><a href="#item-3-168">出力する最小レベルを指定する</a><a href="#item-3-169">任意のログディレクトリを指定する</a><a href="#item-3-170">Database / AuthService との連携</a><a href="#item-3-171">例外処理でログを使う</a><a href="#item-3-172">ログに出してはいけない情報</a><a href="#item-3-173">Database / Auth との連携</a></div></details><a href="#item-3-174">例外処理 / エラーハンドリング</a><details class="guide-toc-details"><summary>例外処理 / エラーハンドリングの詳細項目</summary><div><a href="#item-3-175">Chandra で扱う例外</a><a href="#item-3-176">catch の順序</a><a href="#item-3-177">ログレベルの使い分け</a><a href="#item-3-178">DB 取得時の例外処理</a><a href="#item-3-179">DB 更新時の例外処理</a><a href="#item-3-180">トランザクション中の例外処理</a><a href="#item-3-181">認証処理の例外処理</a><a href="#item-3-182">入力エラーとシステムエラーを分ける</a><a href="#item-3-183">リダイレクトと exit</a><a href="#item-3-184">例外を再スローする場合</a><a href="#item-3-185">エラーページを表示する場合</a></div></details><a href="#item-3-186">索引</a>
 <hr><p class="fw-bold px-2">Chandraガイド</p>
 <a href="./quickstart.html">クイックスタート</a><a href="./handson.html">ハンズオン</a><a href="./reference.html" aria-current="page">リファレンス</a><a href="./test.html">テストガイド</a>
 <a href="./index.html">Chandraトップへ</a>
@@ -65,11 +66,13 @@
 
 
 
+
 <h2 id="item-3-1">はじめに</h2>
-<p>Chandra は、PHP 業務アプリで繰り返し必要になる「認証」、「DB 操作」、「セッション」、「CSRF」、「Cookie」、「ログ出力」といった基盤機能を、使いやすいサイズのライブラリとして提供しています。<br>
-フルスタックなフレームワークで想像されるようなリッチな機能ではなく、必要な機能を絞ることで、アプリケーション側が、自由度高く組み込めることを優先しています。<br>
-このリファレンスは、クイックスタートとハンズオンを読み終えたあとに、「いま使っているクラスの責務は何か」「どのメソッドを、どの前提で呼ぶのか」をすぐ引けるようにすることを目的にします。</p>
-<p>現在、v0.2.0 を公開しています。</p>
+
+<p>Chandraは、PHP業務アプリで繰り返し必要になる「認証」、「DB操作」、「セッション」、「CSRF」、「Cookie」、「ログ出力」といった基盤機能を、ライブラリとして提供します。<br>
+機能を絞り、アプリケーション側で必要なものを自由に組み合わせられる構成にしています。<br>
+このリファレンスでは、「クラスの役割は何か」「各メソッドをどの条件で呼ぶのか」をすぐに確認できます。</p>
+<p>現在、v0.3.0 を公開しています。</p>
 <hr>
 <h2 id="item-3-2">基本構成と前提</h2>
 <h3 id="item-3-3">Chandra の主な機能</h3>
@@ -81,7 +84,8 @@
   <li><strong>Logging</strong>: ファイル出力ロガー</li>
   <li><strong>Config</strong>: DB / Mail 設定読込、定数</li>
 </ul>
-<p>アプリケーションはこれらを使用して、実際のテーブル構造や認可ルール、ログイン制限のロジックを作成することになります。</p>
+
+<p>アプリ側でこれらを使い、テーブル構造や認可ルール、ログイン制限を実装します。</p>
 <h4 id="item-3-4">動作前提</h4>
 <ul>
   <li>PHP 8.2 以上</li>
@@ -108,8 +112,9 @@
 また、メール送信を行うアプリでは、<code>MailConfig</code> クラスを使って SMTP 設定を読み込めます。</p>
 <p>どちらも、設定値を <strong>ini ファイルから読む方法</strong> と、<strong>環境変数から読む方法</strong> が用意されています。</p>
 <p><code>fromIni()</code> メソッドは、接続先やユーザー名などを、<code>dbconfig.ini</code> や <code>mailconfig.ini</code> のような設定ファイルに記述して読み込む方法です。</p>
+
 <p>ローカル開発では内容を確認しやすく、サンプル設定も用意しやすいため、扱いやすい方法です。<br>
-ただし、パスワードなどを含む実際の設定ファイルは、誤って Git 管理に含めないよう注意が必要です。</p>
+ただし、パスワードなどを含む実際の設定ファイルは、誤ってGit管理に含めないよう注意してください。</p>
 <p><code>fromEnv()</code> メソッドは、同じ設定値を環境変数から読み込む方法です。</p>
 <p>本番環境では、アプリケーションのコードや設定ファイルにパスワードを書かず、サーバー側から環境変数として渡せるため、アプリケーションの配備物と機密情報を分けやすくなります。</p>
 <p><code>fromIni()</code> と <code>fromEnv()</code> をアプリ側で直接呼び分けることもできますが、<code>fromConfiguredSource()</code> を使うと、環境変数の値によって読み込み方法を切り替えられます。</p>
@@ -174,10 +179,10 @@ charset=utf8mb4
     __DIR__ . '/config/dbconfig.ini'
 );
 </code></pre>
-<p><code>charset</code> を省略した場合は、Chandra v0.2.0 の <code>PdoConnection</code> が持つ既定値 <code>utf8</code> が使われます。</p>
+<p><code>charset</code> を省略した場合は、Chandra の <code>PdoConnection</code> が持つ既定値 <code>utf8</code> が使われます。</p>
 <h5 id="item-3-11">fromEnv</h5>
 <p><code>fromEnv()</code> は、DB 接続情報を環境変数から読み込みます。<br>
-Chandra v0.2.0 の <code>PdoConnection</code> は、既定で次の環境変数名を使用します。</p>
+Chandra の <code>PdoConnection</code> は、既定で次の環境変数名を使用します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_NAME=myapp
@@ -268,7 +273,7 @@ mail_from=no-reply@example.com
     __DIR__ . '/config/mailconfig.ini'
 );
 </code></pre>
-<p><code>smtp_port</code>、<code>smtp_auth</code>、<code>smtp_secure</code> を省略した場合は、Chandra v0.2.0 の <code>MailConfig</code> が持つ次の既定値が使われます。</p>
+<p><code>smtp_port</code>、<code>smtp_auth</code>、<code>smtp_secure</code> を省略した場合は、Chandra の <code>MailConfig</code> が持つ次の既定値が使われます。</p>
 <div class="table-responsive">
 <table class="table table-bordered table-sm align-middle">
 <thead><tr><th></th><th></th></tr></thead>
@@ -282,7 +287,7 @@ mail_from=no-reply@example.com
 そのため、SMTP 認証を使わない場合は、<code>smtp_auth=false</code> を明示します。</p>
 <h4 id="item-3-15">fromEnv</h4>
 <p><code>fromEnv()</code> は、メール設定を環境変数から読み込みます。</p>
-<p>Chandra v0.2.0 の <code>MailConfig</code> は、既定で次の環境変数名を使用します。</p>
+<p>Chandra の <code>MailConfig</code> は、既定で次の環境変数名を使用します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>MAIL_SMTP_HOST=smtp.example.com
 MAIL_SMTP_PORT=587
 MAIL_SMTP_AUTH=true
@@ -327,23 +332,8 @@ SetEnv MAIL_FROM no-reply@example.com
 ]);
 </code></pre>
 <h4 id="item-3-16">ChandraConst</h4>
-<p><code>ChandraConst</code> は、Chandra 内で使う共通定数をまとめたクラスです。</p>
-<p>Chandra v0.2.0 時点で、アプリ開発時に意識する可能性がある定数は次の二つです。</p>
-<ul>
-  <li><code>LOGIN_TIMEOUT</code></li>
-  <li><code>MAX_UPLOAD_IMAGE_SIZE</code></li>
-</ul>
-<p><code>LOGIN_TIMEOUT</code> は、認証セッションのタイムアウトに関係する定数です。Chandra v0.2.0 では値が <code>0</code> に固定されており、<code>AuthService</code> によるセッションタイムアウトは無効です。<br>
-現在、この値を <code>AuthService</code> のコンストラクター、設定ファイル、環境変数から変更する公開 API はありません。</p>
-<p>このタイムアウトは、PHP の <code>session.gc_maxlifetime</code> などによってセッションデータ自体が破棄される仕組みとは別の機能です。</p>
-<p><code>MAX_UPLOAD_IMAGE_SIZE</code> は、画像アップロード補助で使われる既定のファイルサイズ上限です。</p>
-<p>アプリ側から参照する場合は、次のように <code>use</code> して使えます。</p>
-<pre class="bg-light border rounded p-3 overflow-auto"><code>use Studiogau\Chandra\Config\ChandraConst;
 
-$maxBytes = ChandraConst::MAX_UPLOAD_IMAGE_SIZE;
-</code></pre>
-<p>ただし、<code>ChandraConst</code> は実行時にアプリ側から値を変更するための設定クラスではありません。<br>
-アプリごと・画面ごとに値を変えたい場合は、各機能が用意している引数や、アプリ側の設定値で調整します。</p>
+<p><code>ChandraConst</code>は、Chandra内部で使う既定値をまとめたクラスです。通常、アプリ側で直接扱う必要はありません。</p>
 <hr>
 <h2 id="item-3-17">Database</h2>
 <h4 id="item-3-18">Database の役割  </h4>
@@ -352,8 +342,8 @@ $maxBytes = ChandraConst::MAX_UPLOAD_IMAGE_SIZE;
 テーブル定義やモデルを自動で管理するものではなく、実行する SQL や、どのテーブルにどの値を保存するかはアプリケーション側で明示します。</p>
 <p>複雑な業務ルール、差分監査、論理削除の意味づけはアプリケーション側で実装します。</p>
 <h4 id="item-3-19">接続の作成</h4>
-<p><code>Database</code> は <code>PdoConnection</code> を包んでインスタンス化します。<br>
-これにより、後述する「1件取得」「一覧取得」といった読み取り系、または登録・更新・削除などの書き込み系メソッドを呼び出せるようになります。</p>
+
+<p><code>Database</code>は、<code>PdoConnection</code>の接続を使って生成します。生成したインスタンスから、件数・一覧・1件の取得や、登録・更新・削除のメソッドを呼び出せます。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">$logger = Logger::createDefault(__DIR__);
 $db = Database::fromConfiguredSource(
     __DIR__ . '/config/dbconfig.ini',
@@ -370,8 +360,8 @@ $pdo = $connection-&gt;getPdo();
 </code></pre>
 <p>詳しくは後述の「<a href="#item-3-30">トランザクション</a>」を参照してください。</p>
 <h4 id="item-3-20">読み取り系　fetchCount / fetchList / fetchOne</h4>
-<p><code>Database</code> をインスタンス化すると、SQL を実行して結果を取得するための読み取り系メソッドを呼び出せます。<br>
-Chandra v0.2.0 時点での読み取りは次の三つです。</p>
+
+<p><code>Database</code> をインスタンス化すると、SQL を実行して結果を取得するための読み取り系メソッドとして、以下の3種類が呼び出せます。</p>
 <h5 id="item-3-21">件数取得</h5>
 <p>条件に合致するレコード数を取得する場合は、<code>fetchCount()</code> を使います。<br>
 戻り値は <code>int</code> です。</p>
@@ -471,11 +461,13 @@ $db-&gt;update(
 </code></pre>
 <p>設定しない場合は既定値 <code>SYSTEM</code> が使われます。</p>
 <h4 id="item-3-25">書き込み系　insert / update / delete</h4>
+
 <p>書き込み系の <code>insert()</code>、<code>update()</code>、<code>delete()</code> は、テーブルへ直接書き込むための共通ヘルパーです。<br>
-Chandra が業務ルールまでは持たないことに注意してください。たとえば「削除前に存在確認をするか」「物理削除か論理削除か」「更新前後差分を監査テーブルに残すか」はアプリ側で方針を決定する必要があります。<br>
+業務ルールはアプリ側で実装します。たとえば「削除前に存在確認をするか」「物理削除か論理削除か」「更新前後差分を監査テーブルに残すか」はアプリ側で方針を決めてください。<br>
 バインド値は、<code>['value' =&gt; 値, 'datatype' =&gt; PDO::PARAM_*]</code> 形式のほか、値だけの簡易形式でも指定できます。<br>
-テーブル名とカラム名は、英字またはアンダースコアで始まり、以降は英数字とアンダースコアのみを使う形式に制限されています。テーブル名は <code>schema.table</code> のようなドット区切りにも対応しています。また、WHERE 句で指定できる演算子は、<code>=</code>、<code>!=</code>、<code>&lt;&gt;</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、<code>LIKE</code> に限定されています。</p>
-<p><code>insert()</code> と <code>update()</code> は監査列を自動補完し、<code>update()</code> は空の条件を許さない設計です。一方、<code>delete()</code> は条件なしだと全削除になるので注意です。</p>
+テーブル名とカラム名は、英字またはアンダースコアで始まり、以降は英数字とアンダースコアのみを使う形式に制限されています。テーブル名は <code>schema.table</code> のようなドット区切りにも対応しています。また、WHERE句で指定できる演算子は、<code>=</code>、<code>!=</code>、<code>&lt;&gt;</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、<code>LIKE</code> に限定されています。</p>
+
+<p><code>insert()</code> と <code>update()</code> は監査列を自動補完し、<code>update()</code> は空の条件を許さない設計です。一方、<code>delete()</code> は条件なしだと全件を削除するため、条件を確認してください。</p>
 <h4 id="item-3-26">insert</h4>
 <p><code>insert()</code> は、テーブル名と追加する値を引数に取ります。追加する値は、カラム名をキーとする配列で指定します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">$affected = $db-&gt;insert('news', [
@@ -598,7 +590,8 @@ try {
 </code></pre>
 <p>この例では、在庫の取得、在庫数の確認、更新のすべてが成功した場合だけ変更が確定します。途中で例外が発生した場合は、更新内容がロールバックされます。</p>
 <h5 id="item-3-31">更新時に確認すること</h5>
-<p>更新処理を実装するときは、必要に応じて次の点を確認します。</p>
+
+<p>更新処理を実装するときは、必要に応じて次の点を確認してください。</p>
 <ol>
   <li>更新対象のレコードが存在するか</li>
   <li>更新前の値が想定どおりか</li>
@@ -807,8 +800,9 @@ try {
     $userMessage = 'システムエラーが発生しました。';
 }
 </code></pre>
+
 <p>ログには調査に必要な例外メッセージを記録し、画面には内部情報を含まないユーザー向けメッセージを表示します。<br>
-画面に表示するメッセージについては<a href="#item-3-92">フラッシュメッセージ</a>も参照してください。</p>
+画面にメッセージを表示する方法は<a href="#item-3-92">フラッシュメッセージ</a>も参照してください。</p>
 <hr>
 <h2 id="item-3-44">認証</h2>
 <p>Chandra の認証機能は、ログインに使う ID・パスワード、ログイン試行時の情報、ログイン前後のチェックや記録、ログイン済みユーザー情報の保持、ログインセッションの確立までの流れを制御します。<br>
@@ -816,8 +810,15 @@ try {
 <p>図：AuthService と認証関連クラスの関係</p>
 <p><img src="img/AuthService.png" alt="AuthService と認証関連クラスの関係" class="img-fluid"></p>
 <h3 id="item-3-45">AuthService</h3>
-<p><code>AuthService</code> クラスは、<code>LoginCredentials</code>、<code>LoginAttempt</code>、<code>UserRepositoryInterface</code>、<code>LoginGuardInterface</code> を組み合わせてログイン処理を進めます。アプリ側は、ユーザー情報の取得やパスワード確認、ログイン前後のチェックや記録を実装し、<code>AuthService</code> が定めた流れの中で呼び出される形になります。</p>
-<p>ログイン前のチェックや、ログイン成功・失敗時の記録を差し込む仕組みが <code>LoginGuard</code> です。ユーザー情報の取得とパスワード確認は、アプリ側で実装した <code>UserRepositoryInterface</code> に委譲されます。ログイン後に保持するユーザー情報は、<code>LoginUser</code> として扱われます。</p>
+
+<p><code>AuthService</code> クラスは、<code>LoginCredentials</code>、<code>LoginAttempt</code>、<code>UserRepositoryInterface</code>、<code>LoginGuardInterface</code> を組み合わせてログイン処理を進めます。アプリ側は、ユーザー情報の取得やパスワード確認、ログイン前後のチェックや記録を実装し、<code>AuthService</code> が定めた流れの中で呼び出されます。</p>
+
+<p>ログイン前のチェックや、ログイン成功・失敗時の記録を差し込む仕組みが <code>LoginGuard</code> です。ユーザー情報の取得とパスワード確認は、アプリ側の<code>UserRepositoryInterface</code>実装で行います。ログイン後に保持するユーザー情報は、<code>LoginUser</code> として扱われます。</p>
+<div>
+<p>v0.3.0から、第4引数 <code>loginTimeout</code> でアイドルタイムアウトを秒単位で指定できます。第3引数は従来どおり <code>loginGuards</code> です。名前付き引数なら、Guardの指定を省略できます。</p>
+<pre><code class="language-php">$auth = new AuthService($repo, $logger, loginTimeout: 1800);</code></pre>
+<p>この例は30分です。既定値の <code>ChandraConst::LOGIN_TIMEOUT</code> は <code>0</code> で、タイムアウトを無効にします。負数を渡すと、生成時に <code>InvalidArgumentException</code> が発生します。認証を確認する各画面で、同じタイムアウト設定を使ってください。</p>
+</div>
 <h3 id="item-3-46">UserRepositoryInterface</h3>
 <p><code>UserRepositoryInterface</code> は、ログイン ID とパスワードをもとに、アプリ側のユーザー情報を取得するためのインターフェースです。</p>
 <p>アプリ側では、このインターフェースを実装したクラスを用意し、<code>findByCredentials(string $userId, string $password): ?array</code> を実装します。</p>
@@ -901,14 +902,16 @@ $loginId = $currentUser-&gt;getLoginId();
 </code></pre>
 <p>権限一覧の設計や <code>permissions</code> の持たせ方については、「認可」の章を参照してください。</p>
 <h3 id="item-3-50">LoginGuardInterface</h3>
-<p><code>LoginGuardInterface</code> は、ログイン前後の制限や記録を差し込むためのインターフェースです。ログイン制限や監査のためのフック機能を提供します。用途として以下を想定しています。</p>
+
+<p><code>LoginGuardInterface</code> は、ログイン前後の制限や記録を差し込むためのインターフェースです。以下のようなログイン制限や監査に使えます。</p>
 <ul>
   <li>IP 単位の試行制限</li>
   <li>アカウント単位の試行制限</li>
   <li>アカウントロック</li>
   <li>監査ログ記録</li>
 </ul>
-<p>Chandra 側は呼び出すタイミングを定めるにとどめており、具体的な制限ルールはアプリケーション側が実装します。</p>
+
+<p>Chandra側は呼び出すタイミングを定めるにとどめており、具体的な制限ルールはアプリ側で実装します。</p>
 <p><code>LoginGuardInterface</code> を実装するクラスでは、以下の3つのメソッドを定義します。</p>
 <div class="table-responsive">
 <table class="table table-bordered table-sm align-middle">
@@ -1147,7 +1150,8 @@ $loginId = $currentUser-&gt;getLoginId();
 </code></pre>
 <p>ロック状態として最低限必要になるのは、「何をロックするか」と「いつまでロックするか」です。たとえばアカウント単位のロックであれば <code>login_id</code> と <code>locked_until</code>、IP 単位のロックであれば IP アドレスと <code>locked_until</code> を保存します。</p>
 <h5 id="item-3-59">監査ログだけを行う例</h5>
-<p>Chandra の <code>AuthService</code> では、ログイン成功やログイン失敗などの基本的なログを出力します。それとは別に、アプリケーション側で必要な形式や保存先に合わせて監査ログを残したい場合に、<code>LoginGuardInterface</code> の実装を利用することができます。ログイン失敗の発生状況を確認したい場合や、将来的に制限処理を追加する前段階として利用できます。</p>
+
+<p><code>AuthService</code>は、ログイン成功・失敗などの基本的なログを出力します。別の形式や保存先で監査ログを残す場合は、<code>LoginGuardInterface</code>を実装してください。ログイン失敗の状況を記録し、制限処理を追加する際の判断材料にもできます。</p>
 <p>以下の例では、ログイン ID、IP アドレス、失敗理由をログに記録しています。失敗回数の集計やロック処理は行わないため、利用者のログイン操作には影響しません。</p>
 <p><code>LoginFailure</code> には失敗理由が含まれているため、資格情報不一致、セッション確立失敗、内部エラーなどを区別して記録できます。必要に応じて、User-Agent や画面名など、<code>LoginAttempt</code> に含めた追加情報をあわせて出力することもできます。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">final class AuditLogLoginGuard implements LoginGuardInterface
@@ -1229,11 +1233,14 @@ try {
 }
 </code></pre>
 <h3 id="item-3-68">AuthService::checkUserSession()  </h3>
-<p><code>checkUserSession()</code> は、有効なログインユーザーがいるかを確認するための、<code>AuthService</code> クラスのメソッドです。</p>
-<p>戻り値は <code>bool</code> です。有効なログインユーザーがセッションに保持されている場合は <code>true</code>、ログインユーザーが存在しない場合や、ログイン状態が有効ではない場合は <code>false</code> を返します。</p>
-<p><code>checkUserSession()</code> は、ログイン後に表示する各画面や、ログイン済みであることを前提にした処理の入口で呼び出すことを想定しています。ほかの処理をする前に呼び出し、ログイン状態が確認できない場合はログイン画面へ戻します。</p>
-<p>Chandra v0.2.0 では <code>ChandraConst::LOGIN_TIMEOUT</code> が <code>0</code> のため、タイムアウトの確認や最終アクセス時刻の更新は行われません。また、この値を変更する公開 API はありません。</p>
-<p>将来、<code>LOGIN_TIMEOUT</code> が <code>0</code> より大きい値で有効になった場合は、<code>checkUserSession()</code> を呼び出した時点で、最後のアクセスからの経過時間を確認します。指定された秒数以上が経過していればログアウト処理を行って <code>false</code> を返し、有効期間内であれば最終アクセス時刻を更新します。したがって、ログイン時からの通算時間ではなく、<code>checkUserSession()</code> を呼び出したリクエストを基準に有効期間を延長するアイドルタイムアウトとして動作します。</p>
+
+<div>
+<p><code>checkUserSession()</code>は、セッション内に有効なログインユーザーが保持されていることを確認するための、<code>AuthService</code>クラスのメソッドです。戻り値は<code>bool</code>で、ユーザーが存在し、タイムアウトしていなければ<code>true</code>を返します。ユーザーが存在しない場合や、タイムアウトしている場合は<code>false</code>を返します。</p>
+<p>ログイン後に表示する各画面や、ログイン済みであることを前提にした処理の入口で呼び出してください。<code>false</code>が返った場合は、ログイン画面へ戻すことを推奨します。画面遷移はアプリ側で行います。</p>
+<p>ユーザーがセッションに存在する場合は、<code>AuthService</code>の生成時に指定した<code>loginTimeout</code>の値に従ってタイムアウトを判定します。省略時、または<code>0</code>を指定した場合は、タイムアウトの確認と最終アクセス時刻の更新を行いません。</p>
+<p><code>loginTimeout</code>が正数の場合は、<code>checkUserSession()</code>を呼び出した時点で、最終アクセス時刻からの経過秒数を確認します。指定秒数以上が経過していればログアウトし、セッション全体とセッションCookieを無効化して<code>false</code>を返します。期限内なら最終アクセス時刻を更新します。最終アクセス時刻が未設定なら、現在時刻を設定します。</p>
+<p>この仕組みは、<code>checkUserSession()</code>を呼ぶリクエストごとに有効期間を延長するアイドルタイムアウトです。ログイン時からの通算時間では判定しません。</p>
+</div>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">if (!$auth-&gt;checkUserSession()) {
     header('Location: index.php', true, 303);
     exit;
@@ -1797,9 +1804,9 @@ echo json_encode([
 <tr><td>画像ファイル</td><td><code>checkImageName()</code></td><td>画像ファイル名の形式を確認する</td></tr>
 <tr><td>画像ファイル</td><td><code>checkImageFileSize()</code></td><td>画像ファイルサイズが上限以内か確認する</td></tr>
 <tr><td>画像ファイル</td><td><code>checkImageCreate()</code></td><td>画像ファイルの存在を確認し、必要に応じてサムネイルを生成する</td></tr>
-<tr><td>画像ファイル</td><td><code>creatSmallImage()</code></td><td><code>s_</code> 付きのサムネイル画像を生成する</td></tr>
-<tr><td>画像ファイル</td><td><code>creatImageSize()</code></td><td>指定した横幅にリサイズした画像を生成する</td></tr>
-<tr><td>画像ファイル</td><td><code>creatImageSize34()</code></td><td>4:3 を上限とする比率で画像を生成する</td></tr>
+<tr><td>画像ファイル</td><td><code>createSmallImage()</code></td><td><code>s_</code> 付きのサムネイル画像を生成する</td></tr>
+<tr><td>画像ファイル</td><td><code>createImageSize()</code></td><td>指定した横幅にリサイズした画像を生成する</td></tr>
+<tr><td>画像ファイル</td><td><code>createImageSize34()</code></td><td>4:3 を上限とする比率で画像を生成する</td></tr>
 <tr><td>ファイル一覧</td><td><code>getFileName()</code></td><td>指定ディレクトリ内のファイル名やディレクトリ名を取得する</td></tr>
 </tbody></table></div>
 <h3 id="item-3-131">出力エスケープ</h3>
@@ -1902,7 +1909,7 @@ if ($duplicates !== []) {
     SessionHelper::flushError('画像サイズが上限を超えています。');
 }
 </code></pre>
-<p>上限を省略した場合は、<code>ChandraConst::MAX_UPLOAD_IMAGE_SIZE</code> が使われます。<br>
+<p>上限を省略した場合は、<code>ChandraConst::MAX_UPLOAD_IMAGE_SIZE</code> が使われます。既定値は <code>2,000,000</code> バイト（2MB）です。<br>
 個別に上限を指定することもできます。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">$maxBytes = 2 * 1024 * 1024;
 
@@ -1917,29 +1924,33 @@ if (!Utility::checkImageFileSize($_FILES['image']['size'], $maxBytes)) {
 }
 </code></pre>
 <p>指定したディレクトリに画像ファイルが存在し、<code>s_</code> 付きのサムネイルファイルがまだ存在しない場合に、サムネイル生成を試みます。</p>
-<h4 id="item-3-144">creatSmallImage()</h4>
-<p><code>Utility::creatSmallImage()</code> は、指定した画像から <code>s_</code> 付きのサムネイル画像を生成するために使います。</p>
-<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::creatSmallImage($uploadDir, $fileName, 240);
+<h4 id="item-3-144">createSmallImage()</h4>
+<p><code>Utility::createSmallImage()</code> は、指定した画像から <code>s_</code> 付きのサムネイル画像を生成するために使います。</p>
+
+<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::createSmallImage($uploadDir, $fileName, 240);
 </code></pre>
 <p>たとえば <code>$fileName</code> が <code>sample.jpg</code> の場合、同じディレクトリに <code>s_sample.jpg</code> を作成します。</p>
-<h4 id="item-3-145">creatImageSize()</h4>
-<p><code>Utility::creatImageSize()</code> は、指定した横幅にリサイズした画像を生成するために使います。</p>
-<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::creatImageSize(
+<h4 id="item-3-145">createImageSize()</h4>
+<p><code>Utility::createImageSize()</code> は、指定した横幅にリサイズした画像を生成するために使います。</p>
+
+<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::createImageSize(
     $uploadDir . '/sample.jpg',
     $uploadDir . '/sample_small.jpg',
     240
 );
 </code></pre>
 <p>元画像の縦横比をもとに、指定した横幅の画像を作成します。</p>
-<h4 id="item-3-146">creatImageSize34()</h4>
-<p><code>Utility::creatImageSize34()</code> は、4:3 を上限とする比率で画像を生成するために使います。</p>
-<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::creatImageSize34(
+<h4 id="item-3-146">createImageSize34()</h4>
+<p><code>Utility::createImageSize34()</code> は、4:3 を上限とする比率で画像を生成するために使います。</p>
+
+<pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">Utility::createImageSize34(
     $uploadDir . '/sample.jpg',
     $uploadDir . '/sample_thumb.jpg',
     240
 );
 </code></pre>
 <p>横幅を指定し、必要に応じて中央部分をトリミングして、縦方向が 4:3 の範囲に収まる画像を作成します。</p>
+<p>v0.3.0では画像生成メソッド名の <code>creat</code> を <code>create</code> に修正しました。旧名の互換メソッドはありません。更新時は、アプリ内の呼び出しも新しい名前へ変更してください。</p>
 <h3 id="item-3-147">ファイル一覧 helper</h3>
 <p>ファイル一覧 helper は、指定したディレクトリ配下のファイル名やディレクトリ名を取得するために使います。</p>
 <h4 id="item-3-148">getFileName()</h4>
@@ -2050,8 +2061,8 @@ $response-&gt;headers-&gt;setCookie($cookie);
 <p>Cookie はブラウザ側に保存されるため、サーバー側で信頼すべき情報はセッションやデータベースで管理してください。</p>
 <hr>
 <h2 id="item-3-159">Logger</h2>
-<p>Chandra のログ機能は、 <code>Logger</code> クラスで扱い、指定したログディレクトリに、ログレベルとともにログを記録します。<br>
-Chandra の <code>Logger</code> は、ログ収集基盤や外部サービスへの送信を行うものではありません。  アプリケーションの処理状況や例外の詳細を、ローカルのログファイルへ残すためのシンプルなロガーです。</p>
+
+<p><code>Logger</code>は、アプリケーションの処理状況や例外の詳細を、指定したディレクトリ内のログファイルへ記録します。各ログにはログレベルを付けます。ログの収集や外部サービスへの送信には対応していません。</p>
 <p><code>Logger</code> クラスは、指定ログディレクトリに、年月ごとのファイルを出力し、1行ずつログを追記します。<br>
 たとえば、2026年7月に既定のファイル名で出力する場合は、次のようなファイル名になります。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code>log/202607_Chandra.log
@@ -2072,14 +2083,18 @@ $logger = Logger::createDefault(__DIR__);
 └── log/
     └── 202607_Chandra.log
 </code></pre>
-<p>log ディレクトリが存在しない場合は、自動的に作成されます。<br>
-ただし、ディレクトリを作成できない場合や、書き込み権限がない場合は例外が発生します。</p>
+
+<p><code>log</code> ディレクトリが存在しない場合は、自動作成を試みます。失敗した場合でもLoggerを生成し、原因と保存先をPHP標準の <code>error_log()</code> へ記録します。<code>error_log()</code> の出力先はPHPやWebサーバーの設定に従います。</p>
 <h3 id="item-3-161">基本的な使い方</h3>
 <p>ログを出力するには、ログレベルに対応したメソッドを呼び出します。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">$logger-&gt;info('news list opened');
 $logger-&gt;warn('news id was not specified');
 $logger-&gt;error('news update failed');
 </code></pre>
+<div>
+<p>ログファイルへの書き込みに失敗すると、保存先と元のログ内容を <code>error_log()</code> へ記録します。<code>log()</code> と各ログレベルのメソッドは、この場合 <code>false</code> を返します。PHP標準ログへの記録を試みても、アプリケーションのログファイルへの書き込み成功にはなりません。</p>
+<p>通常の書き込み成功時は <code>true</code> を返します。ログ無効時や最小レベル未満で出力を省略した場合も <code>true</code> です。未定義レベルを <code>log()</code> に渡した場合は <code>false</code> となり、PHP標準ログへの退避は行いません。</p>
+</div>
 <h3 id="item-3-162">ログレベル</h3>
 <p><code>Logger</code> は、次のログレベルを持ちます。</p>
 <div class="table-responsive">
@@ -2449,7 +2464,8 @@ $logger-&gt;fatal(__METHOD__ . ' database connection failed: ' . $e-&gt;getMessa
 </code></pre>
 <p>「見つからない」ことが通常の業務上ありえる場合は、<code>fetchOne()</code> ではなく <code>fetchList()</code> を使って、0件を空配列として扱う設計も考えられます。</p>
 <h3 id="item-3-179">DB 更新時の例外処理</h3>
-<p>登録・更新・削除処理では、SQL 実行時の例外だけでなく、影響行数も確認します。</p>
+
+<p>登録・更新・削除処理では、SQL 実行時の例外だけでなく、影響行数も確認してください。</p>
 <pre class="bg-light border rounded p-3 overflow-auto"><code class="language-php">try {
     $affected = $db-&gt;update(
         'news',

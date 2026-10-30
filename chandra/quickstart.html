@@ -10,7 +10,8 @@
         <link rel="stylesheet" href="../css/guide.css">
 
         <meta name="description" content="Chandraをインストールして、基本動作を確認するまでの手順です。">
-    </head>
+
+</head>
 <body>
 <nav class="navbar navbar-expand-md bg-body-tertiary">
             <div class="container-fluid">
@@ -65,11 +66,13 @@
 
 
 
+
                         <div id="item-1-1">
                             <h2>前提条件</h2>
 
 
-<p>ChandraはPHPでWebアプリケーションを作成するためのフレームワークです。動作するには、Webサーバー、PHP、データベースが必要です。</p>
+
+<p>ChandraはPHPでWebアプリケーションを作成するためのフレームワークです。動作にはWebサーバー、PHP、データベースが必要です。</p>
 
 <ul>
   <li>PHP 8.2 以上</li>
@@ -82,13 +85,14 @@
                         <div id="item-1-2">
                             <h2>XAMPPのインストール</h2>
 
-<p>PHP開発環境が1度で構築できるXAMPPのインストールをおすすめします。<br>
+
+<p>PHPの開発環境をまとめて構築できるXAMPPをおすすめします。<br>
 参照： <a href="https://www.apachefriends.org" target="_blank" rel="noopener noreferrer">https://www.apachefriends.org</a><br>
 インストール時はMySQLとphpMyAdminを含めるようにしてください。また、Windowsでは<code>Program Files</code>配下ではないパス（例：<code>C:\xampp</code>）となるようにしてください。<br>
-XAMPP Controll Panelから、ApacheとMySQLをStartさせてください。<br>
+XAMPP Control Panelから、ApacheとMySQLの「Start」を押してください。<br>
 ブラウザから<code>http://localhost</code>を表示し、XAMPPのウェルカム画面が表示されることを確認してください。<br>
 <code>http://localhost/phpmyadmin/</code>を表示し、phpMyAdminが表示されることを確認してください。<br>
-このあと動作確認として、hellochandraプロジェクトを作成しますが、その間はDBを使用しないので、MySqlはStopして構いません。</p>
+このあと動作確認として、hellochandraプロジェクトを作成しますが、その間はDBを使用しないので、MySQLは停止して構いません。</p>
 
                         </div>
 
@@ -121,7 +125,8 @@ Composerプロジェクトとして初期化します。<code>hellochandra</code
 <pre class="bg-light border rounded p-3 overflow-auto"><code>composer init
 </code></pre>
 
-<p>とすると、対話モードで<code>composer.json</code>ファイルほか最低限必要なファイルが作成されます。必須でない箇所はEnterで飛ばしてもかまいません。</p>
+
+<p>とすると、対話モードで<code>composer.json</code>ファイルほか最低限必要なファイルが作成されます。任意の項目はEnterキーで省略できます。</p>
 
                         </div>
 
@@ -150,7 +155,8 @@ echo '&lt;h1&gt;Hello Chandra&lt;/h1&gt;';
 echo '&lt;p&gt;Chandra has been installed successfully.&lt;/p&gt;';
 </code></pre>
 
-<p>ブラウザから<code>http://localhost/hellochandra/</code>を表示してください。Hello Chandraが表示されれば、composerが読み込めています。</p>
+
+<p>ブラウザから<code>http://localhost/hellochandra/</code>を表示してください。Hello Chandraが表示されれば、Composerのオートローダーを読み込めています。</p>
 
                         </div>
 
@@ -193,8 +199,19 @@ echo '&lt;h1&gt;Hello Chandra&lt;/h1&gt;';
 echo '&lt;p&gt;Chandra はinfoログを出力しました。&lt;/p&gt;';
 </code></pre>
 
-<p>初回実行時に、プロジェクト直下に <code>log</code> ディレクトリとログファイルが自動生成されるので、確認します。<br>
+
+<p>初回実行時に、プロジェクト直下に <code>log</code> ディレクトリとログファイルが自動生成されるので、確認してください。<br>
 これでChandraが動作することを確認できました。ハンズオンでは、CMSサイトを作成します。</p>
+<div>
+<h3>ログファイルが作成されない場合</h3>
+<p>以下を確認してください。</p>
+<ol>
+<li>保存先のパスと書き込み権限</li>
+<li>PHP側のエラーログ</li>
+</ol>
+<p>Chandra v0.3.0以降では、Loggerの保存先の準備や書き込みに失敗した際、原因をPHP標準の <code>error_log()</code> へ記録します。出力先はPHPやWebサーバーの設定に従います。</p>
+<p>WindowsでXAMPPを <code>C:\xampp</code> にインストールした場合、PHPのエラーログの出力先は、たとえば <code>C:\xampp\php\logs\php_error_log</code> です。実際の出力先は、<code>C:\xampp\php\php.ini</code> の <code>error_log</code> 設定で確認してください。</p>
+</div>
 
                         </div>
 

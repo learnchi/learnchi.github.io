@@ -4,7 +4,8 @@
 <title>機能と使い方 | Noblestock | スタジオがう</title><meta name="description" content="商品登録から入出庫、棚卸まで。主な画面の役割を紹介します。">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="stylesheet" href="../css/guide.css">
-<link rel="stylesheet" href="../css/code-highlight.css?v=2"></head><body>
+<link rel="stylesheet" href="../css/code-highlight.css?v=2">
+</head><body>
 <nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="サイトメニュー">
 <div class="container-fluid"><a class="navbar-brand" href="../index.html">スタジオがう</a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="メニューを開く"><span class="navbar-toggler-icon"></span></button>
@@ -29,16 +30,20 @@
 <p>ログインすると、トップメニューが表示されます。<br>
 次の画像は、権限が最大のユーザーでの表示です。</p>
 <figure class="my-4"><img src="img/menu.png" alt="トップメニュー（最大権限のユーザー）" class="img-fluid rounded border" loading="lazy"></figure>
-<p class="guide-note">【バーコードポイント】 マスターメンテナンスからマスタ登録画面に移動し、ドロップダウンリストに「メニュー」が表示されている状態で「バーコード出力」ボタンを押すと、メニュー操作がバーコードリーダーから可能になるバーコードがExcelファイル形式で出力されます。バーコードリーダーを端末に接続することで、倉庫や店舗などで素早く操作できるようになります。</p>
+
+<p class="guide-note">【バーコードポイント】 マスタメンテナンスからマスタ登録画面を開き、ドロップダウンリストで「メニュー」を選びます。「バーコード出力」を押すと、メニュー操作用のバーコードをExcelファイルへ出力できます。端末にバーコードリーダーを接続し、出力したバーコードを読み取って操作してください。</p>
 <figure class="my-4"><img src="img/menu_barcode002.png" alt="メニュー操作用バーコードの出力例" class="img-fluid rounded border" loading="lazy"></figure>
 </section>
 <section id="masters">
 <h2>マスタ情報の登録</h2>
-<p>導入手順を終えた状態では、商品情報や在庫ばかりでなく、店舗情報、メーカー、単位といったマスター情報も登録されていません。これらは業務に適した情報を精査し、NoblesStock利用開始前に「マスタメンテナンス」画面から登録します。</p>
+
+<p>導入手順を終えた状態では、商品情報や在庫に加え、店舗情報、メーカー、単位といったマスター情報も登録されていません。利用開始前に、業務で使う情報を「マスタメンテナンス」画面から登録してください。</p>
 <p>マスタメンテナンスからマスタ登録画面を表示し、「カテゴリ」「メーカー」「単位」「店舗」マスターを順に登録します。</p>
-<p>ドロップダウンリストから「カテゴリ」を選択し、「選択」ボタンを押すと、ファイルアップロードが促されます。</p>
+
+<p>ドロップダウンリストから「カテゴリ」を選び、「選択」ボタンを押すと、アップロードするファイルを選択できます。</p>
 <figure class="my-4"><img src="img/master_bulk_edit001.png" alt="カテゴリマスタのファイル選択画面" class="img-fluid rounded border" loading="lazy"></figure>
-<p>カテゴリ情報を記入したExcelファイルを登録することができます。見本が<code>noblestock\doc\お試し用Excel\category.xlsx</code>にありますので、これを選択し、「登録」ボタンを押すと、Excelファイルの内容を表示し、登録かのうかどうかチェックします。</p>
+
+<p>カテゴリ情報はExcelファイルで登録できます。見本の<code>noblestock\doc\お試し用Excel\category.xlsx</code>を選択し、「登録」を押してください。読み込んだ内容と、登録できるかどうかの確認結果が表示されます。</p>
 <figure class="my-4"><img src="img/master_bulk_edit002.png" alt="カテゴリマスタの読み込み結果とチェック" class="img-fluid rounded border" loading="lazy"></figure>
 <p>確認したら、「マスターに登録」ボタンを押して登録してください。</p>
 <figure class="my-4"><img src="img/master_bulk_edit003.png" alt="カテゴリマスタの登録結果" class="img-fluid rounded border" loading="lazy"></figure>
@@ -48,23 +53,29 @@
 <h2>商品情報の登録</h2>
 <p>商品一覧から「登録」ボタンを押して商品登録画面に移動し、商品を1つ1つ登録するか、マスタメンテナンスから商品一括登録でExcelを読み込んで一括登録します。</p>
 <p>商品一括登録画面では、ファイル選択で商品情報の一覧を読み込みます。見本が<code>noblestock\doc\お試し用Excel\product.xlsx</code>にありますので、選択して読み込みボタンを押します。登録後、商品一覧画面を表示すると、商品が登録されていることを確認できます。</p>
-<p class="guide-note">【バーコードポイント】 バーコード生成、商品一覧のバーコード出力で、商品のバーコードラベルを印刷することができます。印刷したバーコードを商品に貼付することで、在庫管理をバーコードリーダーで行うことができるようになります。</p>
-<p>商品一覧画面から、「全選択」ボタンを押して選択後、「バーコード出力」ボタンを押して「バーコード選択出力」画面を表示後、個数を確認して「リスト出力」ボタンを押すと、バーコードが並んだExcelファイルが出力されます。</p>
+
+<p class="guide-note">【バーコードポイント】 バーコード生成や商品一覧のバーコード出力で、商品のバーコードラベルを印刷できます。ラベルを商品に貼り付けると、バーコードリーダーで在庫管理を行えます。</p>
+
+<p>商品一覧画面で「全選択」を押し、「バーコード出力」から「バーコード選択出力」画面へ進みます。個数を確認して「リスト出力」を押すと、バーコードが並んだExcelファイルを出力できます。</p>
 <figure class="my-4"><img src="img/product_barcode.png" alt="商品のバーコード出力例" class="img-fluid rounded border" loading="lazy"></figure>
 </section>
 <section id="images">
 <h2>商品画像の登録</h2>
-<p>1商品につき画像を1点登録できます。商品登録画面、更新画面で画像をアップロードできるほか、画像をまとめて登録後、商品に関連付けることも可能です。マスタメンテナンスから「画像一括登録」画面で、複数の画像ファイルを一度にアップロードすることが可能です。</p>
-<p>商品登録/更新画面から画像登録画面に移動できます。ここには既に登録した画像が表示され、画像のアップロードも可能です。また、「この画像を使用」ボタンを押すことで、商品に関連付けることができます。画像を削除する場合は、現状、画像を選択後にのみ可能です。</p>
+
+<p>1商品につき画像を1点登録できます。商品登録・更新画面でアップロードするほか、登録済みの画像を商品に関連付けることもできます。複数の画像をまとめてアップロードする場合は、マスタメンテナンスの「画像一括登録」を使います。</p>
+
+<p>商品登録・更新画面から画像登録画面へ進むと、登録済みの画像を確認したり、新しい画像をアップロードしたりできます。画像を選んで「この画像を使用」を押すと、商品に関連付けられます。画像を削除する場合も、先に対象の画像を選択してください。</p>
 <figure class="my-4"><img src="img/image_create.png" alt="商品画像の登録・選択画面" class="img-fluid rounded border" loading="lazy"></figure>
 <p>「戻る」ボタンで商品登録/更新画面に戻ったら、登録/更新処理をしてください。</p>
 </section>
 <section id="stock">
 <h2>商品の入出庫、店舗間移動</h2>
-<p>商品情報を登録しただけでは在庫がゼロです。商品の入出庫、店舗間移動を実際に試して、在庫状況を確認します。</p>
+
+<p>商品情報を登録しただけでは在庫がゼロです。商品の入出庫、店舗間移動を実際に試して、在庫状況を確認してください。</p>
 <p class="guide-note">【バーコードポイント】 入出庫と移動は、バーコード入力による操作が便利です。メニュー操作のバーコードをマスタメンテナンスから出力し、バーコードリーダーから読み取ることで、素早く操作できるようになります。</p>
 <h3 id="stock-in">商品入庫</h3>
-<p>商品入庫画面は、以下の入力順に入力します。</p>
+
+<p>商品入庫画面では、以下の順に入力します。</p>
 <p><strong>① 店舗バーコードの入力</strong><br>
 店舗バーコードは、店舗であることを示すキーワード&quot;PLP&quot;に続けて店舗IDを繋げます。<br>
 例：PLP10</p>
@@ -78,9 +89,11 @@
 <p><strong>④ 完了コードの入力</strong><br>
 完了　PCPP<br>
 キャンセル　PCPN</p>
-<p>店舗10（PLP10）に 商品サンプルABC001（ABC001） を10個（PVP1 PVP0）個入庫した結果が以下の通りです。</p>
+
+<p>店舗10（PLP10）に商品サンプルABC001（ABC001）を10個入庫した結果です。数量はPVP1、PVP0の順に入力しています。</p>
 <figure class="my-4"><img src="img/stock_in.png" alt="商品入庫の処理結果" class="img-fluid rounded border" loading="lazy"></figure>
-<p>商品一覧や店舗別商品一覧で、在庫数を確認できます。実績一覧や履歴一覧にも捜査結果が記録されます。</p>
+
+<p>商品一覧や店舗別商品一覧で、在庫数を確認できます。操作結果は実績一覧や履歴一覧にも記録されます。</p>
 <figure class="my-4"><img src="img/sales_list.png" alt="在庫と実績の一覧画面" class="img-fluid rounded border" loading="lazy"></figure>
 <h3 id="stock-out">商品出庫</h3>
 <p>商品出庫でも、入庫と同様に店舗と商品、数量を入力することで、在庫数を減らすことができます。出庫数が在庫を上回る場合は、在庫が足りない旨のエラーとなります。</p>
@@ -105,7 +118,8 @@
 </section>
 <section id="users">
 <h2>ユーザーと権限の管理</h2>
-<p>マスタメンテナンスのユーザー管理では、ログインユーザーの登録や更新を行います。Noblestockでは、権限管理を画面ごとに管理しています。対象ユーザーが操作可能な画面をチェックすることで、権限を付与します。</p>
+
+<p>マスタメンテナンスのユーザー管理では、ログインユーザーの登録や更新を行います。NobleStockでは、画面ごとに権限を設定します。対象ユーザーに許可する画面をチェックすると、権限を付与できます。</p>
 <p><a href="setup.html">Windowsでの導入手順を見る</a></p>
 </section>
 </article></div></main>
