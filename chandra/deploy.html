@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubuntuサーバーへのデプロイ | Chandra | スタジオがう</title><meta name="description" content="共通ミドルウェアの導入から、cafechandraの配置・HTTPS設定まで。">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/guide.css">
+<link rel="stylesheet" href="../css/code-highlight.css?v=2">
+</head><body>
+<nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="サイトメニュー">
+<div class="container-fluid"><a class="navbar-brand" href="../index.html">スタジオがう</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="メニューを開く"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="./index.html">Chandra</a></li>
+<li class="nav-item"><a class="nav-link" href="../noblestock/index.html">Noblestock</a></li><li class="nav-item"><a class="nav-link" href="../about.html">About</a></li></ul><span class="navbar-text">便利なシステムでお手伝い</span></div></div></nav>
+<header class="guide-header py-5"><div class="container documentation-guide">
+<a href="./index.html" class="text-success">Chandra</a>
+<div class="row g-3 align-items-center">
+    <div class="col-12 col-md-9 order-2 order-md-1">
+        <h1 class="fw-bold mt-3">Ubuntuサーバーへのデプロイ</h1>
+        <p class="mb-0">共通ミドルウェアの導入から、cafechandraの配置・HTTPS設定まで。</p>
+    </div>
+    <div class="col-12 col-md-3 order-1 order-md-2">
+        <img src="img/deploy.svg" alt="デプロイ">
+    </div>
+</div>
+</div></header>
+<main class="container documentation-guide py-4"><div class="row g-4"><aside class="col-lg-3"><nav class="guide-toc" aria-label="このページの目次"><p class="fw-bold px-2">このページの内容</p>
+<a href="#overview">この手順の前提条件</a>
+<a href="#server">1. サーバーと接続を準備する</a>
+<a href="#middleware">2. 共通ミドルウェアを導入する</a>
+<a href="#source">3. cafechandraを取得する</a>
+<a href="#database">4. DBと管理者を作成する</a>
+<a href="#config">5. DB接続を設定する</a>
+<a href="#permissions">6. 配置と権限を整える</a>
+<a href="#apache">7. Apacheにサイトを登録する</a>
+<a href="#https">8. HTTPSを設定する</a>
+<a href="#verify">9. 動作を確認する</a>
+<a href="#operations">運用に向けて</a>
+<a href="#updated">更新日</a>
+<hr><a href="./index.html">Chandraトップへ</a></nav></aside><article class="col-lg-9 guide-content">
+<section id="overview"><h2>この手順の前提条件</h2>
+<p>chandraを利用して作成したwebアプリケーションをサーバにデプロイし、実際に使用できることまでを確認します。このドキュメントでは、cafechandraをデプロイします。環境は以下の通りです。</p>
+<ul>
+<li>Ubuntu Server 24.04 LTS</li>
+</ul>
+<p>sudoを使える一般ユーザーと、SSHで接続できる新しいサーバーを用意してください。
+このサーバでは、<code>ufw</code>、<code>curl</code>、<code>git</code>、<code>unzip</code>がインストール済みであることを前提とします。</p>
+<p>導入するミドルウェアは以下の通りです。全て同一サーバにインストールする想定です。</p>
+<ul>
+<li><p>Apache 2.4</p>
+</li>
+<li><p>PHP 8.3-FPM</p>
+</li>
+<li><p>MySQL 8.0</p>
+</li>
+<li><p>Composer</p>
+</li>
+</ul>
+<p>公開に使用するドメインを用意し、DNSでそのドメインの接続先をサーバーのIPアドレスに設定しておいてください。</p>
+<p>Noblestockだけを導入する場合は、<a href="#server">サーバーの準備</a>と<a href="#middleware">共通ミドルウェアの導入</a>を行い、その後<a href="">Noblestockのデプロイ手順</a>（準備中）へ進みます。</p>
+<p>このドキュメントは新規導入を想定しています。稼働中のサーバーへの上書きや既存DBの移行時は内容をよく確認してください。</p>
+</section>
+<section id="server"><h2>1. サーバーと接続を準備する</h2>
+<p>ubuntuへssh接続ができることを確認します。
+Ubuntu側でパッケージを更新します。</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt upgrade
+</code></pre>
+<p>UFW設定を以下の通り行い、有効にします。</p>
+<pre><code class="language-bash">sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose
+</code></pre>
+<p>UFWの設定後は、今のSSH接続を残したまま、別のPowerShellから再接続できることを確認してください。</p>
+<p>公開サーバーでは、利用環境に応じて次の対策を行ってください。</p>
+<ul>
+<li><p>サーバー事業者がファイアウォールを提供している場合は、Web公開に必要なHTTPの80番とHTTPSの443番を許可する。</p>
+</li>
+<li><p>SSHなどの管理用接続は、管理元のIPアドレスからのみ許可する。</p>
+</li>
+<li><p>アプリとDBを同じサーバーで動かす想定のため、DBの接続ポートを外部へ開放しない。（MySQLの標準ポートは3306番）</p>
+</li>
+</ul>
+</section>
+<section id="middleware"><h2>2. 共通ミドルウェアを導入する</h2>
+<h3 id="apache">Apache</h3>
+<p>以下のパッケージを導入してください。</p>
+<pre><code class="language-bash">sudo apt install apache2
+</code></pre>
+<p>ブラウザから<code>http://(IPアドレス)/</code>を表示すると、Apacheの初期画面が表示されることを確認します。</p>
+<h3 id="php-fpm">PHP-FPM</h3>
+<p>PHPはApacheのモジュール方式ではなく、PHP-FPMで実行します。以下のパッケージを導入してください。</p>
+<pre><code class="language-bash">sudo apt install php8.3-fpm php8.3-cli
+</code></pre>
+<p>ApacheとPHP-FPMを接続</p>
+<pre><code>sudo a2enmod proxy_fcgi setenvif
+sudo a2enconf php8.3-fpm
+</code></pre>
+<p>設定の確認</p>
+<pre><code>sudo php-fpm8.3 -t
+sudo apache2ctl configtest
+</code></pre>
+<p><code>test is successful</code>と<code>Syntax OK</code>を確認します。</p>
+<p>サービスを起動</p>
+<pre><code class="language-bash">sudo systemctl enable --now apache2 php8.3-fpm
+sudo systemctl restart apache2
+</code></pre>
+<p>状態の確認</p>
+<pre><code class="language-bash">systemctl is-active apache2 php8.3-fpm
+systemctl is-enabled apache2 php8.3-fpm
+</code></pre>
+<p>それぞれ<code>active</code>、<code>enabled</code>になれば、稼働中かつ自動起動が有効です。</p>
+<p>PHP-FPMの確認用ファイルを作ります。</p>
+<pre><code class="language-bash">echo '&lt;?php echo &quot;PHP is working: &quot; . PHP_SAPI;' | sudo tee /var/www/html/php-check.php
+curl --fail http://127.0.0.1/php-check.php
+</code></pre>
+<p>※ tee ファイル名 コマンドは、ファイルと画面両方に出力する
+※ <code>PHP_SAPI</code>は、PHPがどの実行方式で動いているかを表す組み込み定数</p>
+<p>ブラウザから<code>http://(IPアドレス)/php-check.php</code>を表示すると、<code>PHP is working: fpm-fcgi</code>が表示されることを確認します。</p>
+<p>確認が終わったら、確認用ファイルを削除してください。</p>
+<pre><code class="language-bash">sudo rm /var/www/html/php-check.php
+</code></pre>
+<h3 id="mysql">MySQL</h3>
+<p>以下のパッケージを導入してください。</p>
+<pre><code class="language-bash">sudo apt install mysql-server
+</code></pre>
+<p>自動起動を有効</p>
+<pre><code class="language-bash">sudo systemctl enable --now mysql
+</code></pre>
+<p>自動起動を確認</p>
+<pre><code class="language-bash">systemctl is-active mysql
+systemctl is-enabled mysql
+</code></pre>
+<p>PHP用のMySQL拡張をインストール</p>
+<pre><code>sudo apt install php-mysql
+</code></pre>
+<p>PHP-FPMの再起動</p>
+<pre><code>sudo systemctl restart php8.3-fpm
+</code></pre>
+<h4 id="section-3">待ち受けアドレスの確認</h4>
+<p>MySQLがサーバー内部からの接続だけを受け付けていることを確認します。</p>
+<pre><code class="language-bash">sudo ss -ltnp | grep -E ':3306|:33060'
+</code></pre>
+<p>次のように、ポート番号<code>3306</code>・<code>33060</code>の直前にある待受アドレスが<code>127.0.0.1</code>なら、同じサーバー内からの接続だけを受け付けています。</p>
+<pre><code>LISTEN 0 70  127.0.0.1:33060 0.0.0.0:* users:((&quot;mysqld&quot;,pid=1062,fd=21))
+LISTEN 0 151 127.0.0.1:3306  0.0.0.0:* users:((&quot;mysqld&quot;,pid=1062,fd=23))
+</code></pre>
+<p>待受アドレスが<code>0.0.0.0</code>、<code>*</code>、<code>[::]</code>、サーバーのLANアドレスなどの場合は、外部向けのアドレスでも待ち受けています。</p>
+<p>設定ファイル<code>/etc/mysql/mysql.conf.d/mysqld.cnf</code>を編集して接続をサーバー内部に限定します。<code>[mysqld]</code>セクションにある以下の項目を変更します。</p>
+<pre><code class="language-text">[mysqld]
+bind-address            = 127.0.0.1
+mysqlx-bind-address     = 127.0.0.1
+</code></pre>
+<p>保存後、MySQLを再起動して設定を反映します。</p>
+<pre><code>sudo systemctl restart mysql
+</code></pre>
+<h4 id="section-4">起動の確認</h4>
+<pre><code class="language-bash">sudo mysql
+</code></pre>
+<p>または、</p>
+<pre><code class="language-bash">mysql -u root -p
+</code></pre>
+<p><code>mysql&gt; </code>表示になったらSQLの実行を確認します。</p>
+<pre><code class="language-sql">select VERSION();
+</code></pre>
+<pre><code>$ sudo mysql
+Welcome to the MySQL monitor.  
+（省略）
+
+mysql&gt; select VERSION();
++-------------------------+
+| VERSION()               |
++-------------------------+
+| 8.0.46-0ubuntu0.24.04.4 |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql&gt; exit
+Bye
+</code></pre>
+<h3 id="composer">Composer</h3>
+<p>以下のパッケージを導入してください。</p>
+<pre><code class="language-bash">sudo apt install composer
+</code></pre>
+<p>バージョンの確認</p>
+<pre><code>composer --version
+</code></pre>
+<p>共通環境の準備はここまでです。Noblestockを導入する場合は、<a href="">Noblestockのソース取得</a>（準備中）へ進んでください。</p>
+</section>
+<section id="source"><h2>3. cafechandraを取得する</h2>
+<p>ユーザーのホームディレクトリへプロジェクトのソースコードを取得します。</p>
+<p><code>cd ~</code>でログイン中のユーザーのホームディレクトリへ移動</p>
+<pre><code class="language-bash">cd ~
+</code></pre>
+<p><code>git clone</code>でGitHubからプロジェクトを取得</p>
+<pre><code class="language-bash">git clone https://github.com/learnchi/cafechandra.git
+</code></pre>
+<p>ホームディレクトリの下に<code>cafechandra</code>フォルダーができます。</p>
+<p>アプリの実行に必要なライブラリを導入</p>
+<pre><code>cd ~/cafechandra
+composer install --no-dev
+</code></pre>
+<p>ライブラリが<code>vendor</code>ディレクトリに設置されます。<code>autoload.php</code>と、<code>studiogau</code>、<code>symfony</code>の各ディレクトリが表示されることを確認してください。</p>
+</section>
+<section id="database"><h2>4. DBと管理者を作成する</h2>
+<p><code>root</code>ユーザーでmySqlを起動します。</p>
+<pre><code class="language-bash">sudo mysql
+</code></pre>
+<p><a href="./handson.html#item-2-3-3">ハンズオンのテーブル作成</a>にある手順にしたがい、<code>cafechandra</code>データベースを作り、その後<code>users</code>と<code>news</code>テーブルを作成します。</p>
+<p>まずは、CREATE DATABASE文を実行し、</p>
+<pre><code class="language-sql">CREATE DATABASE cafechandra DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+</code></pre>
+<p>作成したデータベースに切り替えます。</p>
+<pre><code class="language-sql">USE cafechandra;
+</code></pre>
+<p>続いて<code>users</code>と<code>news</code>のCREATE TABLE文を実行してください。</p>
+<h3 id="db-1">アプリ専用のDBユーザーを作る</h3>
+<p>アプリ専用のユーザーとして<code>cafechandra</code>ユーザーを作成し、アプリを通してのテーブル操作ができるようにします。<code>cafechandra</code>ユーザーは、<code>cafechandra</code>データベース内のデータの読み書きだけを許可し、テーブル作成や変更は<code>root</code>管理者が行います。</p>
+<p>以下のSQLを実行します。パスワードを決定し、<code>REPLACE_WITH_DB_PASSWORD</code>を置き換えてください。</p>
+<pre><code class="language-sql">CREATE USER 'cafechandra'@'localhost' IDENTIFIED BY 'REPLACE_WITH_DB_PASSWORD';
+</code></pre>
+<p>テーブルデータを操作する権限を与えます。</p>
+<pre><code class="language-sql">GRANT SELECT, INSERT, UPDATE, DELETE ON cafechandra.* TO 'cafechandra'@'localhost';
+</code></pre>
+<p><code>exit</code>でrootユーザーを終了し、専用ユーザーで接続できることを確認します。
+<code>-u</code>に続いてユーザー名、<code>-p</code>はパスワードで接続することを宣言し、続く<code>cafechandra</code>はデータベース名です。</p>
+<pre><code class="language-bash">mysql -u cafechandra -p cafechandra
+</code></pre>
+<p>続けて、<a href="./handson.html#item-2-3-4">データ登録の手順</a>にしたがい、お知らせのサンプルデータとユーザーデータを登録します。管理者ユーザーのパスワードをハッシュ化する手順は、ubuntuのターミナルで実行可能です。</p>
+<p>管理者パスワードには、サンプルの<code>admin1234</code>を使わず、本番用に用意した十分に長い固有のパスワードを設定してください。</p>
+</section>
+<section id="config"><h2>5. DB接続を設定する</h2>
+<p><a href="./handson.html#item-2-3-5">接続設定を作る</a>手順を参照して、MySQL 接続情報のiniファイルサンプルをコピーして編集します。この記事では同じサーバーのMySQLへソケット接続するため、<code>dbhost=localhost</code>とします。</p>
+<pre><code class="language-bash">cd ~/cafechandra
+cp config/dbconfig.sample.ini config/dbconfig.ini
+</code></pre>
+<p>config/dbconfig.ini</p>
+<pre><code class="language-ini">dbhost=localhost
+dbport=3306
+dbuser=cafechandra
+dbpass=ここに自分で設定したパスワード
+dbname=cafechandra
+charset=utf8mb4
+</code></pre>
+<p>DBパスワードは、専用ユーザーに設定した値に置き換えます。
+php経由でDB接続し、<code>news</code>が取得できることを確認します。
+Ubuntuのターミナルで、以下のコマンドを実行し、cafechandraのHTMLを取得する。</p>
+<pre><code>php public/index.php
+</code></pre>
+<p>お知らせの中に3行のデータが取得されていることを確認します。</p>
+<pre><code class="language-html">&lt;div class=&quot;news-box&quot;&gt;
+&lt;h2 class=&quot;news-title&quot;&gt;お知らせ &lt;span&gt;News&lt;/span&gt;&lt;/h2&gt;
+&lt;ul class=&quot;news-content&quot;&gt;
+			&lt;li class=&quot;news-item&quot;&gt;
+	&lt;span class=&quot;date&quot;&gt;2026/04/20&lt;/span&gt;
+	&lt;span class=&quot;title&quot;&gt;春の限定「さくらブレンド」登場！&lt;/span&gt;
+  &lt;/li&gt;
+			&lt;li class=&quot;news-item&quot;&gt;
+	&lt;span class=&quot;date&quot;&gt;2026/04/15&lt;/span&gt;
+	&lt;span class=&quot;title&quot;&gt;ゴールデンウィーク営業のお知らせ&lt;/span&gt;
+  &lt;/li&gt;
+			&lt;li class=&quot;news-item&quot;&gt;
+	&lt;span class=&quot;date&quot;&gt;2026/04/05&lt;/span&gt;
+	&lt;span class=&quot;title&quot;&gt;新しいケーキセットが登場しました&lt;/span&gt;
+  &lt;/li&gt;
+		  &lt;/ul&gt;
+&lt;div class=&quot;wooden-button&quot;&gt;&lt;button&gt;お知らせ一覧へ&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;!-- news-box --&gt;
+</code></pre>
+</section>
+<section id="permissions"><h2>6. 配置と権限を整える</h2>
+<h3 id="section-6">配置</h3>
+<p>cafechandraをWebサイト用の配置先である<code>/var/www/cafechandra</code>へ配置します。
+まず、以下のコマンドが<code> No such file or directory</code>となり、配置先に同名のファイルやディレクトリがないことを確認します。</p>
+<pre><code class="language-bash">ls -ld /var/www/cafechandra
+</code></pre>
+<p>プロジェクトを配置先にコピーします。</p>
+<pre><code class="language-bash">sudo cp -a ~/cafechandra /var/www/cafechandra
+</code></pre>
+<h3 id="section-7">プロジェクト全体の所有者権限設定</h3>
+<p>作業ユーザー(<code>$(id -un)</code>で取得)が所有者となり、ApacheとPHP-FPM(<code>www-data</code>ユーザー)は読み取りのみ可能に、それ以外のユーザーには読み取りを許可しないよう設定します。</p>
+<p>配置先に移動します。</p>
+<pre><code class="language-bash">cd /var/www/cafechandra
+</code></pre>
+<p>所有者を作業ユーザー、グループを<code>www-data</code>にします。</p>
+<pre><code class="language-bash">sudo chown -R &quot;$(id -un):www-data&quot; .
+</code></pre>
+<p>ディレクトリを<code>750</code>、ファイルを<code>640</code>にそろえます。これにより、所有者は読み書きが、ApacheとPHP-FPMは読み込みが可能です。</p>
+<pre><code class="language-bash">sudo find . -type d -exec chmod 750 {} \;
+sudo find . -type f -exec chmod 640 {} \;
+</code></pre>
+<h3 id="section-8">ログディレクトリの書き込み許可</h3>
+<p>ログの所有者だけは<code>www-data</code>に変更します。そのため、同じ権限の数字でも、Webサーバーはログに書き込みができるようになります。</p>
+<pre><code class="language-bash">sudo mkdir -p log
+sudo chown -R www-data:&quot;$(id -gn)&quot; log
+
+sudo find log -type d -exec chmod 750 {} \;
+sudo find log -type f -exec chmod 640 {} \;
+</code></pre>
+</section>
+<section id="apache"><h2>7. Apacheにサイトを登録する</h2>
+<p>Apacheのサイト設定を作成します。
+<code>/etc/apache2/sites-available/cafechandra.conf</code>ファイルを作成し、以下の内容にしてください。ServerNameには、実際のドメインに置き換えてください。</p>
+<pre><code class="language-xml">&lt;VirtualHost *:80&gt;
+    ServerName cafe.example.com
+    DocumentRoot /var/www/cafechandra/public
+
+    &lt;Directory /var/www/cafechandra/public&gt;
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+        DirectoryIndex index.php
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/apache2/cafechandra-error.log
+    CustomLog /var/log/apache2/cafechandra-access.log combined
+&lt;/VirtualHost&gt;
+</code></pre>
+<p>プロジェクトディレクトリ配下の<code>config</code>、<code>vendor</code>、<code>doc</code>などは公開せず、<code>public</code>配下だけを公開するため、DocumentRootは<code>public</code>まで指定します。</p>
+<p>設定を有効にします。</p>
+<pre><code class="language-bash">sudo a2ensite cafechandra.conf
+</code></pre>
+<p><code>Syntax OK</code>とドメインの割り当てを確認します。</p>
+<pre><code class="language-bash">sudo apache2ctl configtest
+sudo apache2ctl -S
+</code></pre>
+<p>Apacheに反映します。</p>
+<pre><code class="language-bash">sudo systemctl reload apache2
+</code></pre>
+<p>Apacheが正しくHTMLを返すか確認するために、Ubuntuのターミナルから以下のcURLコマンドを実行します。</p>
+<pre><code class="language-bash">curl --fail -H &quot;Host: cafe.example.com&quot; http://127.0.0.1/
+</code></pre>
+<p>HTMLが返れば、ローカルでのHTTP応答を確認できました。</p>
+</section>
+<section id="https"><h2>8. HTTPSを設定する</h2>
+<p>通信を保護するためにHTTPSを設定してください。証明書の取得・更新とApacheへの設定は、利用する認証局やホスティングサービスの手順に従ってください。</p>
+</section>
+<section id="verify"><h2>9. 動作を確認する</h2>
+<p><code>https://cafe.example.com/</code>でトップページとお知らせを確認します。</p>
+<p><img src="img/ubuntu-cafechandra-home.png" alt="cafechandraのトップページ" /></p>
+<p><img src="img/ubuntu-cafechandra-news.png" alt="cafechandraのお知らせ表示" /></p>
+<p>管理画面の<code>/admin/</code>へ設定済みの管理者でログインし、お知らせの登録・更新・削除、ログアウトを試してください。</p>
+<p><img src="img/ubuntu-cafechandra-admin.png" alt="cafechandraの管理画面" /></p>
+<p>外部からDB設定やGit情報を取得できないことも確認します。ブラウザから次のURLを表示し、<code>403 Forbidden</code>や<code>404 Not Found</code>になることを確認します。</p>
+<p><code>https://cafe.example.com/config/dbconfig.ini</code>
+<code>https://cafe.example.com/.git/config</code></p>
+</section>
+<section id="operations"><h2>運用に向けて</h2>
+<p>以上で、アプリケーションのデプロイと動作確認は完了です。継続して運用するためには、次の準備も必要です。</p>
+<ul>
+<li><p>データや設定ファイルのバックアップと復元手順の確認</p>
+</li>
+<li><p>サイトの稼働状況、ディスク使用量、ログ、SSL証明書の更新状況の定期的な確認</p>
+</li>
+<li><p>OS、ミドルウェア、依存ライブラリの更新手順の整備</p>
+</li>
+<li><p>アプリケーションの更新手順と、更新に失敗した場合の切り戻し手順の整備</p>
+</li>
+<li><p>障害発生時の通知と復旧手順の整備</p>
+</li>
+</ul>
+<p>続けて同じサーバーに在庫管理アプリを追加する場合は、<a href="">Noblestockのデプロイ手順</a>（準備中）へ進んでください。</p>
+</section>
+<section id="updated"><h2>更新日</h2>
+<p>2026年11月</p>
+
+</section>
+</article></div></main>
+<footer class="container documentation-guide border-top py-4 text-muted small">スタジオがう · Chandraガイド</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="../js/code-highlight.js?v=2"></script>
+</body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="デプロイ">
+  <title>デプロイ</title>
+  <circle cx="70" cy="70" r="56" fill="none" stroke="#777" stroke-width="3"/>
+  <g fill="none" stroke="#777" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 73V34m-13 13 13-13 13 13"/>
+    <rect x="37" y="84" width="66" height="24" rx="5"/>
+    <path d="M88 96h4M48 96h1M37 84l9-22h10m28 0h10l9 22"/>
+  </g>
+</svg>

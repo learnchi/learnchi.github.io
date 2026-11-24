@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubuntuサーバーへのデプロイ | Noblestock | スタジオがう</title><meta name="description" content="Noblestockの配置・DB設定から、HTTPSでのログインと動作確認まで。">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/guide.css">
+<link rel="stylesheet" href="../css/code-highlight.css?v=2">
+</head><body>
+<nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="サイトメニュー">
+<div class="container-fluid"><a class="navbar-brand" href="../index.html">スタジオがう</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="メニューを開く"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="../chandra/index.html">Chandra</a></li>
+<li class="nav-item"><a class="nav-link active" href="./index.html">Noblestock</a></li><li class="nav-item"><a class="nav-link" href="../about.html">About</a></li></ul><span class="navbar-text">便利なシステムでお手伝い</span></div></div></nav>
+<header class="guide-header py-5"><div class="container documentation-guide"><a href="./index.html" class="text-success">Noblestock</a><h1 class="fw-bold mt-3">Ubuntuサーバーへのデプロイ</h1><p class="mb-0">Noblestockの配置・DB設定から、HTTPSでのログインと動作確認まで。</p></div></header>
+<main class="container documentation-guide py-4"><div class="row g-4"><aside class="col-lg-3"><nav class="guide-toc" aria-label="このページの目次"><p class="fw-bold px-2">このページの内容</p>
+<a href="#overview">この手順の対象</a>
+<a href="#source">1. ソースとライブラリを取得する</a>
+<a href="#database">2. DBと初期データを作成する</a>
+<a href="#config">3. DB接続を設定する</a>
+<a href="#permissions">4. 配置と権限を整える</a>
+<a href="#apache">5. Apacheにサイトを登録する</a>
+<a href="#https">6. HTTPSを設定する</a>
+<a href="#verify">7. ログインと機能を確認する</a>
+<hr><a href="./index.html">Noblestockトップへ</a></nav></aside><article class="col-lg-9 guide-content">
+<section id="overview"><h2>この手順の対象</h2>
+<p>Ubuntu Server 24.04 LTSへNoblestockを新規導入します。先に<a href="../chandra/deploy.html#server">サーバーの準備</a>と<a href="../chandra/deploy.html#middleware">共通ミドルウェアの導入</a>を済ませてください。Apache・PHP 8.3-FPM・MySQL・Composerが使えれば、cafechandraは導入していなくても進められます。</p>
+<p>Hyper-V上で行ったHTTP動作確認のメモを基に、公開サーバー用の設定を補っています。DNS・HTTPSを含む手順全体は、実サーバーでの通し検証を行っていません。</p>
+<p>コマンドはSSH接続先のUbuntuのBashで、SQLはMySQLの画面で実行します。<code>stock.example.com</code>は、自分で管理する実際のドメインに置き換えてください。</p>
+<p>既存データを移行する場合は、新規作成用SQLを実行せず、DBのバックアップと復元で移行します。以下はデータがない状態からの導入手順です。</p>
+</section>
+<section id="source"><h2>1. ソースとライブラリを取得する</h2>
+<p>ソースを一般ユーザーのホームへ取得します。以降のComposerコマンドにsudoは付けません。同名ディレクトリがある場合は、既存の作業内容を確認してから進めてください。</p>
+<p>Noblestockの表計算・画像処理で使うPHP拡張を追加します。</p>
+<pre><code class="language-bash">sudo apt install php8.3-xml php8.3-gd
+sudo systemctl restart php8.3-fpm</code></pre>
+<pre><code class="language-bash">cd ~
+git clone https://github.com/learnchi/noblestock.git
+cd ~/noblestock
+git rev-parse HEAD
+composer install --no-dev --optimize-autoloader
+composer check-platform-reqs --no-dev
+composer audit --no-dev</code></pre>
+<p>取得したコミットIDを作業記録に残してください。<code>composer install</code>は<code>composer.lock</code>の依存バージョンを使います。拡張不足なら該当パッケージを導入して再実行し、<code>--ignore-platform-reqs</code>では回避しません。脆弱性が報告された場合は、対応版を開発環境で確認してから公開します。詳しくは<a href="https://getcomposer.org/doc/03-cli.md#install-i">Composerのコマンド説明</a>を参照してください。</p>
+</section>
+<section id="database"><h2>2. DBと初期データを作成する</h2>
+<p>同梱SQLを管理者として実行します。<code>doc/create_db_tables.sql</code>には<code>DROP TABLE</code>が含まれ、同名テーブルの既存データを削除します。新規導入であることを確認してください。</p>
+<pre><code class="language-bash">sudo mysql -e "SHOW DATABASES LIKE 'noblestock';"</code></pre>
+<p>既存の<code>noblestock</code>が表示されたら、ここで止めて内容を確認します。DBがない場合だけ、次へ進んでください。</p>
+<pre><code class="language-bash">cd ~/noblestock
+less doc/create_db_tables.sql
+less doc/set_data.sql
+sudo mysql &lt; doc/create_db_tables.sql
+sudo mysql &lt; doc/set_data.sql
+sudo mysql noblestock</code></pre>
+<pre><code class="language-sql">SHOW TABLES;
+SELECT id, login_id, user_name FROM users;
+SELECT COUNT(*) AS config_count FROM configs;
+exit</code></pre>
+<p>メモでは12テーブル、管理者1件、設定8件でした。取得したバージョンで件数が変わる場合は、同梱SQLと照合してください。</p>
+<h3>初期管理者のパスワードを変更する</h3>
+<p>初期データには既知の管理者パスワードが含まれています。Apacheでサイトを有効にする前に変更します。Ubuntuのシェルで十分に長い新しいパスワードを入力し、ハッシュを生成してください。</p>
+<pre><code class="language-bash">read -rsp '管理者の新しいパスワード: ' app_password; echo
+printf '%s' "$app_password" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT), PHP_EOL;'
+unset app_password</code></pre>
+<pre><code class="language-bash">sudo mysql noblestock</code></pre>
+<pre><code class="language-sql">UPDATE users
+SET password_hash = 'REPLACE_WITH_GENERATED_HASH',
+    updated_at = NOW(), updated_by = 'admin'
+WHERE login_id = 'admin';
+SELECT ROW_COUNT();
+exit</code></pre>
+<p><code>REPLACE_WITH_GENERATED_HASH</code>は生成したハッシュ全体に置き換えます。更新件数が1であることを確認してください。以降は<code>admin</code>と新しく設定したパスワードでログインします。</p>
+<h3>アプリ専用のDBユーザーを作る</h3>
+<p>DBパスワードはアプリごとに別の十分に長い値を用意します。以下の<code>REPLACE_WITH_DB_PASSWORD</code>を置き換え、MySQLの管理者として実行してください。SQL中の引用符は正しくエスケープします。</p>
+<pre><code class="language-bash">sudo mysql</code></pre>
+<pre><code class="language-sql">CREATE USER 'noblestock'@'localhost' IDENTIFIED BY 'REPLACE_WITH_DB_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE ON noblestock.* TO 'noblestock'@'localhost';
+SHOW GRANTS FOR 'noblestock'@'localhost';
+exit</code></pre>
+<p>専用ユーザーにはデータの読み書きだけを許可し、テーブル作成や変更は管理者が行います。接続を確かめたら<code>exit</code>でUbuntuのシェルへ戻ってください。</p>
+<pre><code class="language-bash">mysql -u noblestock -p noblestock</code></pre>
+<pre><code class="language-sql">SELECT CURRENT_USER(), DATABASE();
+exit</code></pre>
+</section>
+<section id="config"><h2>3. DB接続を設定する</h2>
+<p>サンプルをコピーして編集します。この記事では同じサーバーのMySQLへソケット接続するため、<code>dbhost=localhost</code>とします。</p>
+<pre><code class="language-bash">cd ~/noblestock
+umask 077
+cp config/dbconfig.sample.ini config/dbconfig.ini
+nano config/dbconfig.ini</code></pre>
+<pre><code class="language-ini">dbhost=localhost
+dbport=3306
+dbuser=noblestock
+dbpass="REPLACE_WITH_DB_PASSWORD"
+dbname=noblestock
+charset=utf8mb4</code></pre>
+<p>DBパスワードは、専用ユーザーに設定した値に置き換えます。INIの予約文字を含む値は適切に引用・エスケープしてください。次のコマンドでINIの読み込みとDB接続を確かめます。</p>
+<pre><code class="language-bash">php -r '$c = parse_ini_file("config/dbconfig.ini"); if ($c === false) { exit(1); } $db = new PDO("mysql:host=".$c["dbhost"].";dbname=".$c["dbname"].";charset=utf8mb4", $c["dbuser"], $c["dbpass"]); echo "DB connection OK", PHP_EOL;'</code></pre>
+</section>
+<section id="permissions"><h2>4. 配置と権限を整える</h2>
+<p>アプリ全体を<code>/var/www/noblestock</code>へ配置します。次の確認で<code>No such file or directory</code>となる新規配置先だけを使ってください。すでに存在する場合は、コピーを実行せず内容を確認します。</p>
+<pre><code class="language-bash">ls -ld /var/www/noblestock
+sudo cp -a ~/noblestock /var/www/noblestock
+cd /var/www/noblestock</code></pre>
+<p>ソースは作業ユーザーが所有し、ApacheとPHP-FPMは読み取りのみ可能にします。以下の<code>id</code>は、ログイン中の一般ユーザーの名前を取得します。</p>
+<pre><code class="language-bash">sudo chown -R "$(id -un):www-data" /var/www/noblestock
+sudo find /var/www/noblestock -type d -exec chmod 750 {} \;
+sudo find /var/www/noblestock -type f -exec chmod 640 {} \;
+sudo mkdir -p log tmp public/uploads
+sudo chown -R www-data:"$(id -gn)" log tmp public/uploads
+sudo chmod -R u=rwX,g=rX,o= log tmp public/uploads
+sudo -u www-data test -r config/dbconfig.ini
+sudo -u www-data test -r public/index.php</code></pre>
+<pre><code class="language-bash">sudo -u www-data test -w log</code></pre>
+<pre><code class="language-bash">sudo -u www-data test -w tmp</code></pre>
+<pre><code class="language-bash">sudo -u www-data test -w public/uploads</code></pre>
+<p><code>test</code>は成功時には何も表示せず、終了コード0を返します。各コマンドの直後に<code>echo $?</code>で確認できます。DB設定は所有者が読み書きでき、<code>www-data</code>グループが読める640になります。書き込みを許可するのは上記の保存先だけです。</p>
+<p>この構成では両アプリを同じ<code>www-data</code>で動かします。別の運営者のアプリを同居させる場合など、アプリ間の読み取りも分離したいときは、PHP-FPMのプールと実行ユーザーを分ける設計が必要です。</p>
+<p>メール機能を使う場合は<code>config/mailconfig.sample.ini</code>を基に<code>config/mailconfig.ini</code>を作り、利用するSMTPサーバーに合わせて設定します。DB設定と同様に所有者と<code>www-data</code>だけが読める640にしてください。設定後はテスト送信で確認します。</p>
+</section>
+<section id="apache"><h2>5. Apacheにサイトを登録する</h2>
+<p>管理者パスワードの設定を済ませてから、Apacheのサイト設定を作成します。例のドメインは、自分で管理する実際のドメインに置き換えてください。</p>
+<pre><code class="language-bash">sudo nano /etc/apache2/sites-available/noblestock.conf</code></pre>
+<pre><code class="language-apache">&lt;VirtualHost *:80&gt;
+    ServerName stock.example.com
+    DocumentRoot /var/www/noblestock/public
+
+    &lt;Directory /var/www/noblestock/public&gt;
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+        DirectoryIndex index.php
+    &lt;/Directory&gt;
+
+    &lt;Directory /var/www/noblestock/public/uploads&gt;
+        &lt;FilesMatch "(?i)\.(php[0-9]*|phtml|phar)(\.|$)"&gt;
+            Require all denied
+        &lt;/FilesMatch&gt;
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/apache2/noblestock-error.log
+    CustomLog /var/log/apache2/noblestock-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+<p>公開するのは<code>public</code>だけです。<code>config</code>、<code>vendor</code>、<code>doc</code>などをDocumentRootの中に含めません。</p>
+<p>商品画像を保存する<code>uploads</code>では、PHPなどのスクリプトへのHTTPアクセスを拒否します。画像アップロード後は、画像表示も確認してください。</p>
+<pre><code class="language-bash">sudo a2ensite noblestock.conf
+sudo apache2ctl configtest
+sudo apache2ctl -S</code></pre>
+<p><code>Syntax OK</code>とドメインの割り当てを確認してから反映します。</p>
+<pre><code class="language-bash">sudo systemctl reload apache2</code></pre>
+<pre><code class="language-bash">curl --fail -H "Host: stock.example.com" http://127.0.0.1/</code></pre>
+<p>HTMLが返れば、ローカルでのHTTP応答を確認できました。別のアプリのサイト設定は有効なまま残します。新規サーバーで標準ページが不要なら<code>sudo a2dissite 000-default.conf</code>を実行し、構文確認後にApacheを再読み込みします。</p>
+<p>IPアドレスでのアクセスは、最初のVirtualHostなどに割り当てられます。複数サイトの確認には各ドメインを使ってください。動作の説明は<a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html">Apacheの名前ベースVirtualHost</a>を参照できます。</p>
+</section>
+<section id="https"><h2>6. HTTPSを設定する</h2>
+<p><a href="../chandra/deploy.html#https">共通のHTTPS設定手順</a>でCertbotを導入します。同じサーバーに導入済みなら再インストールは不要です。Noblestock用のDNSと80番・443番への到達を確認し、ドメインを置き換えて実行してください。</p>
+<pre><code class="language-bash">sudo /snap/bin/certbot --apache --redirect -d stock.example.com
+sudo apache2ctl configtest
+sudo /snap/bin/certbot renew --dry-run</code></pre>
+<p>HTTPからHTTPSへの転送と証明書を確認します。PHPのエラー表示設定も共通手順に従ってください。</p>
+<pre><code class="language-bash">curl -I http://stock.example.com/
+curl -I https://stock.example.com/</code></pre>
+</section>
+<section id="verify"><h2>7. ログインと機能を確認する</h2>
+<p><code>https://stock.example.com/</code>を開き、管理者<code>admin</code>と変更後のパスワードでログインします。DocumentRootを<code>public</code>にしたため、URLに<code>/noblestock/public/</code>は付けません。</p>
+<p>テスト用の商品を作成し、入庫・出庫・在庫表示を確認してください。商品画像の登録と表示、Excelの読み込み・出力、バーコードの生成も試し、<code>tmp</code>・<code>log</code>・<code>public/uploads</code>の権限やPHP拡張に不足がないことを確かめます。操作方法は<a href="./guide.html">機能と使い方</a>を参照してください。</p>
+<p>DB設定やGit情報が外部から取得できないことを確認します。次のURLは403または404になり、内容が返らない状態にします。</p>
+<pre><code class="language-bash">curl -I https://stock.example.com/config/dbconfig.ini
+curl -I https://stock.example.com/.git/config</code></pre>
+<p>運用開始前にDB、<code>public/uploads</code>、設定ファイル、ソースとcomposer.lockのバックアップを用意します。別環境での復元と、サーバー再起動後の自動起動も確認してください。詳細は<a href="../chandra/deploy.html#verify">共通の運用確認</a>を参照できます。</p>
+<h3>エラーを調べる</h3>
+<pre><code class="language-bash">sudo apache2ctl configtest
+sudo apache2ctl -S
+sudo journalctl -u php8.3-fpm -n 50 --no-pager
+sudo tail -n 50 /var/log/apache2/noblestock-error.log</code></pre>
+<p>画像保存に失敗するときは<code>public/uploads</code>、Excel処理に失敗するときは<code>tmp</code>の書き込み権限とXML・GD・ZIPの拡張を確認します。大量データでタイムアウトする場合は、PHP-FPMとアプリのメモリ・実行時間設定を確認し、処理量に合わせて調整してください。</p>
+<p>この構成は両アプリを同じ実行ユーザーで動かします。独立した運営者のアプリを同居させる場合は、<a href="../chandra/deploy.html#permissions">実行ユーザーの分離についての説明</a>も確認してください。</p>
+</section>
+</article></div></main>
+<footer class="container documentation-guide border-top py-4 text-muted small">スタジオがう · Noblestockガイド</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="../js/code-highlight.js?v=2"></script>
+</body></html>
