@@ -292,9 +292,8 @@ Ubuntuのターミナルで、以下のコマンドを実行し、cafechandraの
 sudo find . -type f -exec chmod 640 {} \;
 </code></pre>
 <h3 id="section-8">ログディレクトリの書き込み許可</h3>
-<p>ログの所有者だけは<code>www-data</code>に変更します。そのため、同じ権限の数字でも、Webサーバーはログに書き込みができるようになります。</p>
-<pre><code class="language-bash">sudo mkdir -p log
-sudo chown -R www-data:&quot;$(id -gn)&quot; log
+<p><code>log</code>ディレクトリは、リポジトリの取得時に用意されます。ディレクトリ内の<code>.gitignore</code>は残してください。所有者を<code>www-data</code>に変更し、Webサーバーがログを書き込めるようにします。</p>
+<pre><code class="language-bash">sudo chown -R www-data:&quot;$(id -gn)&quot; log
 
 sudo find log -type d -exec chmod 750 {} \;
 sudo find log -type f -exec chmod 640 {} \;

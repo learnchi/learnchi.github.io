@@ -141,10 +141,9 @@ charset=utf8mb4</code></pre>
 <p>ディレクトリを<code>750</code>、ファイルを<code>640</code>にそろえます。これにより、所有者は読み書きが、ApacheとPHP-FPMは読み込みが可能です。</p>
 <pre><code class="language-bash">sudo find . -type d -exec chmod 750 {} \;
 sudo find . -type f -exec chmod 640 {} \;</code></pre>
-<h3>動作に必要なディレクトリの生成と書き込み許可</h3>
-<p>一時ファイル、ログ、商品画像の保存に使う<code>tmp</code>、<code>log</code>、<code>public/uploads</code>ディレクトリを、プロジェクト内に作成します。これらの所有者は<code>www-data</code>に変更します。これにより、Webサーバーはこれらのディレクトリに書き込みができるようになります。</p>
-<pre><code class="language-bash">sudo mkdir -p log tmp public/uploads
-sudo chown -R www-data:&quot;$(id -gn)&quot; log tmp public/uploads
+<h3>動作に必要なディレクトリの書き込み許可</h3>
+<p>一時ファイル、ログ、商品画像の保存に使う<code>tmp</code>、<code>log</code>、<code>public/uploads</code>ディレクトリがプロジェクト内にあることを確認してください。所有者を<code>www-data</code>に変更し、Webサーバーが書き込めるようにします。</p>
+<pre><code class="language-bash">sudo chown -R www-data:&quot;$(id -gn)&quot; log tmp public/uploads
 sudo find log tmp public/uploads -type d -exec chmod 750 {} \;
 sudo find log tmp public/uploads -type f -exec chmod 640 {} \;</code></pre>
 </section>
